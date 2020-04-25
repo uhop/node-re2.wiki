@@ -1,0 +1,17 @@
+This project provides bindings for [RE2](https://github.com/google/re2):
+fast, safe alternative to backtracking regular expression engines written by [Russ Cox](http://swtch.com/~rsc/).
+To learn more about RE2, start with an overview [Regular Expression Matching in the Wild](http://swtch.com/~rsc/regexp/regexp3.html). More resources can be found at his [Implementing Regular Expressions](http://swtch.com/~rsc/regexp/) page.
+
+`RE2`'s regular expression language is almost a superset of what is provided by `RegExp`
+(see [Syntax](https://github.com/google/re2/wiki/Syntax)), but it lacks two features: backreferences and lookahead assertions. See below for more details.
+
+`RE2` object emulates standard `RegExp` making it a practical drop-in replacement in most cases.
+`RE2` is extended to provide `String`-based regular expression methods as well. To help to convert
+`RegExp` objects to `RE2` its constructor can take `RegExp` directly honoring all properties.
+
+It can work with [node.js buffers](http://nodejs.org/api/buffer.html) directly reducing overhead
+on recoding and copying characters, and making processing/parsing long files fast.
+
+# Troubleshooting
+
+* [Problem: installing in a directory with a non-ASCII name](./x)
