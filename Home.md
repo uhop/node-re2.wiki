@@ -14,4 +14,4 @@ on recoding and copying characters, and making processing/parsing long files fas
 
 # Troubleshooting
 
-* [Problem: installing in a directory with a non-ASCII name](./x)
+* [Problem: installing in a directory with a non-ASCII name](./Problem:-installing-in-a-directory-with-a-non-ASCII-name)
