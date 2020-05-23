@@ -1,7 +1,6 @@
 # Dashboard
 
 ![Node.js CI](https://github.com/uhop/node-re2/workflows/Node.js%20CI/badge.svg?branch=master)
-[![Build status][travis-image]][travis-url]
 [![NPM version][npm-image]][npm-url]
 
 [![Greenkeeper badge](https://badges.greenkeeper.io/uhop/node-re2.svg)](https://greenkeeper.io/)
@@ -14,8 +13,6 @@
 [deps-url]:       https://david-dm.org/uhop/node-re2
 [dev-deps-image]: https://img.shields.io/david/dev/uhop/node-re2.svg
 [dev-deps-url]:   https://david-dm.org/uhop/node-re2?type=dev
-[travis-image]:   https://img.shields.io/travis/uhop/node-re2.svg
-[travis-url]:     https://travis-ci.org/uhop/node-re2
 
 # About
 
