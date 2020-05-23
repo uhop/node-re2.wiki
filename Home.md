@@ -1,4 +1,4 @@
-# Developer's dashboard
+# Dashboard
 
 ![Node.js CI](https://github.com/uhop/node-re2/workflows/Node.js%20CI/badge.svg?branch=master)
 [![Build status][travis-image]][travis-url]
