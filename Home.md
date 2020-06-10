@@ -1,20 +1,22 @@
 # Dashboard
 
-[![Node.js CI][node-ci-image]][node-ci-url]
-[![NPM version][npm-image]][npm-url]
+[![Node.js CI][node-ci-img]][node-ci-url]
+[![NPM version][npm-img]][npm-url]
 
-[![Greenkeeper badge](https://badges.greenkeeper.io/uhop/node-re2.svg)](https://greenkeeper.io/)
-[![Dependencies][deps-image]][deps-url]
-[![devDependencies][dev-deps-image]][dev-deps-url]
+[![Known Vulnerabilities][snyk-img]][snyk-url]
+[![Dependencies][deps-img]][deps-url]
+[![devDependencies][dev-deps-img]][dev-deps-url]
 
-[npm-image]:      https://img.shields.io/npm/v/re2.svg
-[npm-url]:        https://npmjs.org/package/re2
-[deps-image]:     https://img.shields.io/david/uhop/node-re2.svg
-[deps-url]:       https://david-dm.org/uhop/node-re2
-[dev-deps-image]: https://img.shields.io/david/dev/uhop/node-re2.svg
-[dev-deps-url]:   https://david-dm.org/uhop/node-re2?type=dev
-[node-ci-image]:  https://github.com/uhop/node-re2/workflows/Node.js%20CI/badge.svg?branch=master
-[node-ci-url]:    https://github.com/uhop/node-re2/actions?query=workflow%3A%22Node.js+CI%22
+[npm-img]:      https://img.shields.io/npm/v/re2.svg
+[npm-url]:      https://npmjs.org/package/re2
+[deps-img]:     https://img.shields.io/david/uhop/node-re2.svg
+[deps-url]:     https://david-dm.org/uhop/node-re2
+[dev-deps-img]: https://img.shields.io/david/dev/uhop/node-re2.svg
+[dev-deps-url]: https://david-dm.org/uhop/node-re2?type=dev
+[node-ci-img]:  https://github.com/uhop/node-re2/workflows/Node.js%20CI/badge.svg?branch=master
+[node-ci-url]:  https://github.com/uhop/node-re2/actions?query=workflow%3A%22Node.js+CI%22
+[snyk-img]:     https://snyk.io/test/github/uhop/node-re2/badge.svg
+[snyk-url]:     https://snyk.io/test/github/uhop/node-re2
 
 # About
 
