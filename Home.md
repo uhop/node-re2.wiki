@@ -15,8 +15,8 @@
 [dev-deps-url]: https://david-dm.org/uhop/node-re2?type=dev
 [node-ci-img]:  https://github.com/uhop/node-re2/workflows/Node.js%20CI/badge.svg?branch=master
 [node-ci-url]:  https://github.com/uhop/node-re2/actions?query=workflow%3A%22Node.js+CI%22
-[snyk-img]:     https://snyk.io/test/github/uhop/node-re2/badge.svg
-[snyk-url]:     https://snyk.io/test/github/uhop/node-re2
+[snyk-img]:     https://snyk.io/test/github/uhop/node-re2/badge.svg?targetFile=package.json
+[snyk-url]:     https://snyk.io/test/github/uhop/node-re2?targetFile=package.json
 
 # About
 
