@@ -38,6 +38,7 @@ on recoding and copying characters, and making processing/parsing long files fas
 
 * [Problem: installing in a directory with a non-ASCII name](./Problem:-installing-in-a-directory-with-a-non-ASCII-name)
 * [Problem: Python 2.7 is required to build](./Problem:-Python-2.7-is-required-to-build)
+* [Problem: unusual errors with yarn](./Problem:-unusual-errors-with-yarn)
 
 # Developers
 
