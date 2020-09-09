@@ -1,4 +1,4 @@
-At least one user reported problems using `re2` in a big project managed by [yarn](https://yarnpkg.com/) (see [#64](https://github.com/uhop/node-re2/issues/69)). It manifested itself as the following error:
+At least one user reported problems using `re2` in a big project managed by [yarn](https://yarnpkg.com/) (see [#69](https://github.com/uhop/node-re2/issues/69)). It manifested itself as the following error:
 
 ```txt
 Error: Cannot find module './build/Release/re2'
