@@ -34,6 +34,12 @@ To learn more about RE2, start with an overview [Regular Expression Matching in 
 It can work with [node.js buffers](http://nodejs.org/api/buffer.html) directly reducing overhead
 on recoding and copying characters, and making processing/parsing long files fast.
 
+# Technical information
+
+This project attempts to identify a user's platform and download a precompiled binary. Only if it fails, it will build a binary from scratch using local build tools.
+
+See [Precompiled versions](./Precompiled-versions).
+
 # Troubleshooting
 
 * [Problem: installing in a directory with a non-ASCII name](./Problem:-installing-in-a-directory-with-a-non-ASCII-name)
