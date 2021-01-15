@@ -1,5 +1,7 @@
 This project is a binary (C++) addon for Node written with [NAN](https://github.com/nodejs/nan) and as such it requires platform-specific build tools and [node-gyp](https://github.com/nodejs/node-gyp) installed and properly configured. In most cases, the hassle of compilation can be avoided by identifying the platform and downloading a pre-compiled artifact. It is done with [install-artifact-from-github](https://www.npmjs.com/package/install-artifact-from-github). If you have any problems with this tool or want to bypass it, please consult the documentation hosted in its [wiki](https://github.com/uhop/install-artifact-from-github/wiki).
 
+If you want to opt out from fetching a precompiled version and build locally, define the following environment variable: `DEVELOPMENT_SKIP_GETTING_ASSET` with any non-empty string value. Example: `DEVELOPMENT_SKIP_GETTING_ASSET=yes`.
+
 `re2`-specific details:
 
 * All builds are listed in [build.yml](https://github.com/uhop/node-re2/blob/master/.github/workflows/build.yml).
