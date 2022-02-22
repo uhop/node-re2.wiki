@@ -2,6 +2,8 @@ The recent history is in the project's [README](https://github.com/uhop/node-re2
 
 | Version | Notes |
 |---------|-------|
+|1.17.4|Updated deps.|
+|1.17.3|Fixed bug with zero-length replacements.|
 |1.17.2|Added support for the enhanced local mirroring by updating [install-artifact-from-github](https://github.com/uhop/install-artifact-from-github).|
 |1.17.1|Fix for `lastIndex` for U+10000 - U+10FFFF UTF characters. Thx, [omg](https://github.com/omg).|
 |1.17.0|Updated GYP, added support for Node 17, updated deps.|
