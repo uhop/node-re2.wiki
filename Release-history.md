@@ -2,6 +2,8 @@ The recent history is in the project's [README](https://github.com/uhop/node-re2
 
 | Version | Notes |
 |---------|-------|
+|1.17.6|Implemented `dotAll`. Thx [Michael Kriese](https://github.com/viceice).|
+|1.17.5|Updated deps, updated test/build targets, implemented `matchAll()` (thx, [ThePendulum](https://github.com/ThePendulum) and [David Sichau](https://github.com/DavidSichau)).|
 |1.17.4|Updated deps.|
 |1.17.3|Fixed bug with zero-length replacements.|
 |1.17.2|Added support for the enhanced local mirroring by updating [install-artifact-from-github](https://github.com/uhop/install-artifact-from-github).|
