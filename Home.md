@@ -2,7 +2,6 @@
 
 [![Node.js CI][node-ci-img]][node-ci-url]
 [![NPM version][npm-img]][npm-url]
-
 [![Known Vulnerabilities][snyk-img]][snyk-url]
 
 [npm-img]:      https://img.shields.io/npm/v/re2.svg
