@@ -11,6 +11,8 @@
 [snyk-img]:     https://snyk.io/test/github/uhop/node-re2/badge.svg?targetFile=package.json
 [snyk-url]:     https://snyk.io/test/github/uhop/node-re2?targetFile=package.json
 
+[Release history](./Release-history)
+
 # About
 
 This project provides bindings for [RE2](https://github.com/google/re2):
