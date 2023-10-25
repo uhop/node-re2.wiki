@@ -28,5 +28,5 @@ If you want to refresh the dependency ([google/re2](https://github.com/google/re
 
 ```bash
 cd vendor
-get checkout TAG # e.g., git checkout 2022-06-01
+git checkout TAG # e.g., git checkout 2022-06-01
 ```
