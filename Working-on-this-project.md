@@ -24,9 +24,9 @@ By default `npm install` will try to find a pre-build binary, which corresponds 
 
 Because I frequently switch between modes, `.gitignore` lists two more versions: `.developmentx` and `.xdevelopment`, which I use to rename `.development`, if I don't want to rebuild the binary extension on every `npm i`.
 
-If you want to refresh the dependency ([google/re2](https://github.com/google/re2)):
+If you want to refresh a dependency (e.g., [google/re2](https://github.com/google/re2)):
 
 ```bash
-cd vendor
+cd vendor/re2
 git checkout TAG # e.g., git checkout 2022-06-01
 ```
