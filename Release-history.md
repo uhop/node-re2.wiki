@@ -2,6 +2,9 @@ The recent history is in the project's [README](https://github.com/uhop/node-re2
 
 | Version | Notes |
 |---------|-------|
+|1.20.8|Updated deps: `install-artifact-from-github`. A default HTTPS agent is used for fetching precompiled artifacts avoiding unnecessary long wait times.|
+|1.20.7|Added more `absail-cpp` files that manifested itself on ARM Alpine. Thx, [Laura Hausmann](https://github.com/zotanmew).|
+|1.20.6|Updated deps, notably `node-gyp`.|
 |1.20.5|Updated deps, added Node 21 and retired Node 16 as pre-compilation targets.|
 |1.20.4|Updated deps. Fix: the 2nd argument of the constructor overrides flags. Thx, [gost-serb](https://github.com/gost-serb).|
 |1.20.3|Fix: subsequent numbers are incorporated into group if they would form a legal group reference. Thx, [Oleksii Vasyliev](https://github.com/le0pard).|
