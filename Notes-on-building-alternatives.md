@@ -44,6 +44,7 @@ The problems with this approach in no particular order:
 * Node-API:
   * Pros:
     * It does not depend on ABI. Instead, it depends on a Node-API version, which is more conservative and changes less frequently. See [Node-API version matrix](https://nodejs.org/api/n-api.html#node-api-version-matrix).
+      * It used to be that higher versions supported older versions being strict supersets. It is changing now and rules of support become less clear.
   * Cons:
     * It still requires `node-gyp` and the associated setup locally.
     * It still requires a build infrastructure.
