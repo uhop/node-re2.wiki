@@ -42,9 +42,9 @@ The problems with this approach in no particular order:
       * No special build infrastructure.
       * No special retrieval of precompiled binaries.
     * Supported by web browsers, Deno, and Bun.
-      * Support varies. For example, browsers expect an asynchronous loading of WASM files.
   * Cons:
     * The compilation target is interpreted and can be slow when running.
+    * Support varies. For example, browsers expect an asynchronous loading of WASM files.
 * Node-API:
   * Pros:
     * It does not depend on ABI. Instead, it depends on a Node-API version, which is more conservative and changes less frequently. See [Node-API version matrix](https://nodejs.org/api/n-api.html#node-api-version-matrix).
