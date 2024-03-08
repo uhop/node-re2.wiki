@@ -31,6 +31,8 @@ The problems with this approach in no particular order:
   * Updating dependencies can lead to updating the code of C++ bindings.
   * New Node versions can trigger updates in `NaN`, which may require extensive changes in the code.
   * Debugging of C++ addons is still in the Stone Age.
+* Support of alternative platforms:
+  * [Deno](https://deno.com/) and [Bun](https://bun.sh/) don't support C++ addons. 
 
 # Possible alternatives
 
@@ -39,12 +41,15 @@ The problems with this approach in no particular order:
     * An addon can be compiled once and shipped for all supported platforms.
       * No special build infrastructure.
       * No special retrieval of precompiled binaries.
+    * Supported by web browsers, Deno, and Bun.
+      * Support varies. For example, browsers expect an asynchronous loading of WASM files.
   * Cons:
     * The compilation target is interpreted and can be slow when running.
 * Node-API:
   * Pros:
     * It does not depend on ABI. Instead, it depends on a Node-API version, which is more conservative and changes less frequently. See [Node-API version matrix](https://nodejs.org/api/n-api.html#node-api-version-matrix).
       * It used to be that higher versions supported older versions being strict supersets. It is changing now and rules of support become less clear.
+  * Supported by Bun.
   * Cons:
     * It still requires `node-gyp` and the associated setup locally.
     * It still requires a build infrastructure.
