@@ -32,7 +32,7 @@ The problems with this approach in no particular order:
   * New Node versions can trigger updates in `NaN`, which may require extensive changes in the code.
   * Debugging of C++ addons is still in the Stone Age.
 * Support of alternative platforms:
-  * [Deno](https://deno.com/) and [Bun](https://bun.sh/) don't support C++ addons. 
+  * [Deno](https://deno.com/), [Bun](https://bun.sh/), and web browsers don't support C++ addons. 
 
 # Possible alternatives
 
