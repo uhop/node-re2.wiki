@@ -34,11 +34,7 @@ See [Precompiled versions](./Precompiled-versions).
 
 # Troubleshooting
 
-* [Problem: installing in a directory with a non-ASCII name](./Problem:-installing-in-a-directory-with-a-non-ASCII-name)
-* [Problem: Python 2.7 is required to build](./Problem:-Python-2.7-is-required-to-build)
-* [Problem: unusual errors with yarn](./Problem:-unusual-errors-with-yarn)
-* [Problem: ABI mismatch in Electron](./Problem:-ABI-mismatch-in-Electron)
-* [Problem: different build and prod environments](./Problem:-different-build-and-prod-environments)
+See pages on the right marked with `Problem:`.
 
 # Developers
 
