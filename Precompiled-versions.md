@@ -8,7 +8,7 @@ If you want to opt-out from fetching a precompiled version and build locally, de
 
 # Supported pre-compiled versions
 
-The policy is to provide builds with the latest `re2` release for the Node versions with an active "Security Support". At the moment of this writing (5/25/2023), it means versions 16, 18, and 20: https://endoflife.date/nodejs
+The policy is to provide builds with the latest `re2` release for the Node versions with an active "Security Support". At the moment of this writing (5/13/2025), it means versions 20, 22, 23, and 24: https://endoflife.date/nodejs
 
 `re2`-specific details:
 
