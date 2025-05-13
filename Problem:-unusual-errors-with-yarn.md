@@ -1,11 +1,17 @@
-At least one user reported problems using `re2` in a big project managed by [yarn](https://yarnpkg.com/) (see [#69](https://github.com/uhop/node-re2/issues/69)). It manifested itself as the following error:
+Some users reported that with `yarn` `node-re2` is installed but its binary is not fetched but built. While it still works it may take a long time.
 
-```txt
-Error: Cannot find module './build/Release/re2'
+Make sure that you use the latest version of `yarn`. Example:
+
+```bash
+$ yarn -v
+4.9.1
 ```
 
-when removing an unrelated package. The same project builds fine with `npm`.
+If you version is 1.x, e.g., 1.22.22, make sure to switch to `berry`:
 
-We were not able to debug it and suspect that it may be a `yarn` bug. Nevertheless, it would be nice to isolate it and fix it or file with the `yarn` project.
-
-If you were lucky to isolate this problem in a reproducible manner, please open an issue ticket for that.
+```bash
+$ yarn set version berry
+➤ YN0000: Downloading https://repo.yarnpkg.com/4.9.1/packages/yarnpkg-cli/bin/yarn.js
+➤ YN0000: Saving the new release in .yarn/releases/yarn-4.9.1.cjs
+➤ YN0000: Done in 0s 89ms
+```
