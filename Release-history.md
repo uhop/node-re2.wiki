@@ -2,6 +2,7 @@ The recent history is in the project's [README](https://github.com/uhop/node-re2
 
 | Version | Notes |
 |---------|-------|
+|1.23.2|Updated dev dependencies.|
 |1.23.1|Updated Abseil and dev dependencies.|
 |1.23.0|Updated all dependencies, upgraded tooling. New feature: `RE2.Set` (thx, [Wes](https://github.com/wrmedford)).|
 |1.22.3|Technical release: upgraded QEMU emulations to native ARM runners to speed up the build process.|
