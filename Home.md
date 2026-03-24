@@ -32,7 +32,7 @@ See [Precompiled versions](./Precompiled-versions).
 
 # Troubleshooting
 
-See pages on the right marked with `Problem:`.
+See pages on the right marked with `Problem-`.
 
 # Developers
 
