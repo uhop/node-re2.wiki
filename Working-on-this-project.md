@@ -13,18 +13,17 @@ cd node-re2
 git submodule update --init --recursive
 ```
 
-In order to build it, make sure that you have the necessary `gyp` dependencies
-for your platform, then run:
+Make sure you have the necessary [node-gyp dependencies](https://github.com/nodejs/node-gyp#installation) for your platform, then run:
 
 ```bash
 npm install
 ```
 
-By default `npm install` will try to find a pre-build binary, which corresponds to a version listed in `package.json`. To prevent it you can update the version to something different, e.g., `2.0.0-pre`, or just create a file named `.development` in the root of the project. This file is listed in `.gitignore` and will not be committed.
+By default `npm install` downloads a prebuilt binary matching the version in `package.json`. To force a local build, either change the version to something like `2.0.0-pre`, or create a `.development` file in the project root (it is gitignored).
 
-Because I frequently switch between modes, `.gitignore` lists two more versions: `.developmentx` and `.xdevelopment`, which I use to rename `.development`, if I don't want to rebuild the binary extension on every `npm i`.
+`.gitignore` also lists `.developmentx` and `.xdevelopment` as convenient rename targets for `.development` when you want to toggle between local builds and prebuilt downloads.
 
-If you want to refresh a dependency (e.g., [google/re2](https://github.com/google/re2)):
+To update a vendored dependency (e.g., [google/re2](https://github.com/google/re2)):
 
 ```bash
 cd vendor/re2
