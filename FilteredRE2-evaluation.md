@@ -84,17 +84,21 @@ The remaining theoretical wins for FilteredRE2 over `RE2.Set` are narrow:
 - **N above `RE2.Set`'s `max_mem` ceiling.** With unique-prefix patterns and the 8 MiB default, that's ~13,500 patterns. With shared-structure patterns it can be much higher. The Aho-Corasick prefilter scales linearly with atom-count and would absorb this case, but at the cost of running surviving patterns through individual `RE2` instances (paying the loop cost surfaced in Shapes 1 and 4) for verification.
 - **`FirstMatch` semantics with selective prefilters.** `RE2.Set` always does a full DFA pass; FilteredRE2 can short-circuit at first prefilter hit. Untested here — would need a fourth bench shape — but the upside is bounded because `RE2.Set`'s pass is already cheap in absolute terms (microseconds, not milliseconds).
 
-# A cheaper alternative — expose `max_mem` on `RE2.Set`
+# A cheaper alternative — `maxMem` on `RE2.Set` (shipped)
 
-The Shape 5 ceiling is a *configuration* limit, not an algorithmic one. RE2's `RE2::Options::set_max_mem(int64_t)` controls the DFA memory budget. node-re2's `lib/set.cc` currently constructs `RE2::Set` with default options and offers no JS-side override.
+The Shape 5 ceiling is a *configuration* limit, not an algorithmic one. RE2's `RE2::Options::set_max_mem(int64_t)` controls the DFA memory budget; node-re2 exposes it as a constructor option:
 
-Exposing `max_mem` as a `RE2.Set` constructor option — e.g. `new RE2.Set(patterns, flags, {maxMem: 64 * 1024 * 1024})` — would push the ceiling from ~13,500 random-prefix patterns to ~100,000 or more, absorbing the bulk of FilteredRE2's would-be users with a one-line C++ change instead of an Aho-Corasick implementation.
+```js
+const set = new RE2.Set(patterns, {maxMem: 64 * 1024 * 1024});
+set.maxMem; // 67108864
+```
+
+`maxMem` is a positive integer (bytes). Default is 8 MiB (`8 << 20`). Raising it pushes the ceiling from ~13,500 random-prefix patterns to ~100,000 or more, absorbing the bulk of FilteredRE2's would-be users with a one-line C++ change instead of an Aho-Corasick implementation.
 
 # Decision
 
-- **Downgrade FilteredRE2 from actionable to watching** in the [project queue](https://github.com/uhop/node-re2/wiki). The headline motivation is already delivered.
-- **Upgrade `max_mem` exposure on `RE2.Set`** as the cheap, high-leverage alternative. Easy to implement and ship.
-- **Keep FilteredRE2 documented as a next-resort tool** for users beyond the extended-`max_mem` ceiling. That population is small and largely overlaps with specialized engines like [Vectorscan](https://github.com/VectorCamp/vectorscan) — see [discussions/#218](https://github.com/uhop/node-re2/discussions/218) for the broader engine-survey direction.
+- **FilteredRE2 parked** in the [project queue](https://github.com/uhop/node-re2/wiki). The headline motivation is delivered by `RE2.Set`; the `maxMem` option absorbs the remaining niche.
+- **Keep FilteredRE2 documented as a next-resort tool** for users beyond the extended-`maxMem` ceiling. That population is small and largely overlaps with specialized engines like [Vectorscan](https://github.com/VectorCamp/vectorscan) — see [discussions/#218](https://github.com/uhop/node-re2/discussions/218) for the broader engine-survey direction.
 
 # Reproducing
 
