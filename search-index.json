@@ -89,15 +89,15 @@
     {
       "id": 10,
       "page": "Home",
-      "title": "Dashboard",
-      "heading": "Dashboard",
-      "anchor": "dashboard",
+      "title": "node-re2",
+      "heading": "node-re2",
+      "anchor": "node-re2",
       "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [node-ci-img]: https://github.com/uhop/node-re2/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/node-re2/actions/workflows/tests.yml [npm-img]: https://img.shields.io/npm/v/re2.svg [npm-url]: https://npmjs.org/package/re2"
     },
     {
       "id": 11,
       "page": "Home",
-      "title": "Dashboard",
+      "title": "node-re2",
       "heading": "Search",
       "anchor": "search",
       "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
@@ -105,7 +105,7 @@
     {
       "id": 12,
       "page": "Home",
-      "title": "Dashboard",
+      "title": "node-re2",
       "heading": "Documentation",
       "anchor": "documentation",
       "text": "Installing Precompiled versions — how the prebuilt binary is downloaded at install time, and the source-build fallback. Using with pnpm — install notes specific to pnpm. Using with yarn — install notes specific to Yarn. Troubleshooting Problem: ABI mismatch in Electron — rebuilding the addon against Electron's bundled Node ABI. Problem: different build and prod environments — when the machine that builds is not the machine that runs. Problem: installing in a non-ASCII directory — path-encoding pitfalls during the native build. Developers Working on this project — clone with submodules, build, and run the test suite. Research and notes Notes on building alternatives — why WASM and other build approaches were tried and parked. Related projects — the wider RE2 / regex-engine landscape. FilteredRE2 evaluation — assessment of the prefilter-based multi-pattern API. RE2 lookbehinds fork assessment — the EPFL non-backtracking-lookbehind fork, and why it is not vendored. V8 Fast API assessment — why V8's Fast API does not fit (and stays closed under N-API). V8 non-backtracking RegExp engine — V8's experimental linear engine versus RE2. Project Release history — the full release history with dates."
@@ -113,7 +113,7 @@
     {
       "id": 13,
       "page": "Home",
-      "title": "Dashboard",
+      "title": "node-re2",
       "heading": "About",
       "anchor": "about",
       "text": "This project provides Node.js bindings for RE2: a fast, safe alternative to backtracking regular expression engines written by Russ Cox. To learn more about RE2, start with Regular Expression Matching in the Wild. More resources are on his Implementing Regular Expressions page. RE2's regular expression language is almost a superset of what RegExp provides (see Syntax), but it lacks backreferences and lookahead assertions. See the README for details. RE2 emulates standard RegExp, making it a practical drop-in replacement in most cases. The constructor accepts RegExp directly, honoring all properties. It works with Node.js Buffers directly, reducing overhead and making processing of long files fast."
@@ -324,7 +324,7 @@
       "title": "Release history",
       "heading": "Release history",
       "anchor": "",
-      "text": "The recent history is in the project's README. This is the most complete history: Version Notes --------- ------- 1.25.0 Added all Unicode 17.0.0 property classes including binary properties and ScriptExtensions (#226). New maxMem option for RE2.Set to compile larger pattern sets that exceed the default 8 MiB DFA budget. Faster matching on pure-ASCII inputs via an offset fast path (26× on deep matches). Narrowed supported Node.js to ^22.22.2 \\ \\ ^24.15.0 \\ \\ >=26.0.0 (drops Node 25.x and older patch ranges), mirroring node-gyp 13 which fixes a Node 26 build on Windows. Updated node-gyp to 13, Abseil to 20260526.0, and all dev dependencies. Documented npm 12's install-script approval requirement. Restructured LICENSE (#258). 1.24.1 Updated nan to 2.27.0 and migrated the remaining V8 14.6 APIs (String::Utf8Length / WriteUtf8 → V2, Context::GetIsolate() → Isolate::GetCurrent()) to add Node 26 to the supported runtime matrix. 1.24.0 Fixed multi-threaded crash in worker threads (#235). Added named import: import {RE2} from 're2'. Added CJS test. Updated docs and dependencies. 1.23.3 Updated Abseil and dev dependencies. 1.23.2 Updated dev dependencies. 1.23.1 Updated Abseil and dev dependencies. 1.23.0 Updated all dependencies, upgraded tooling. New feature: RE2.Set (thx, Wes). 1.22.3 Technical release: upgraded QEMU emulations to native ARM runners to speed up the build process. 1.22.2 Updated all dependencies and the list of pre-compiled targets: Node 20, 22, 24, 25 (thx, Jiayu Liu). 1.22.1 Added support for translation of scripts as Unicode classes. 1.22.0 Added support for translation of Unicode classes (thx, John Livingston). Added attestations. 1.21.5 Updated all dependencies and the list of pre-compiled targets. Fixed minor bugs. C++ style fix (thx, Benjamin Brienen). Added Windows 11 ARM build runner (thx, Kagami Sascha Rosylight). 1.21.4 Fixed a regression reported by caroline-matsec, thx! Added pre-compilation targets for Alpine Linux on ARM. Updated deps. 1.21.3 Fixed an empty string regression reported by Rhys Arkins, thx! Updated deps. 1.21.2 Fixed another memory regression reported by matthewvalentine, thx! Updated deps. Added more tests and benchmarks. 1.21.1 Fixed a memory regression reported by matthewvalentine, thx! Updated deps. 1.21.0 Fixed the performance problem reported by matthewvalentine (thx!). The change improves performance for multiple use cases. 1.20.12 Updated deps. Maintenance chores. Fixes for buffer-related bugs: exec() index (reported by matthewvalentine, thx) and match() index. 1.20.11 Updated deps. Added support for Node 22 (thx, Elton Leong). 1.20.10 Updated deps. Removed files the pack used for development (thx, Haruaki OTAKE). Added arm64 Linux prebilds (thx, Christopher M). Fixed non-npm corepack problem (thx, Steven). 1.20.9 Updated deps. Added more absail-cpp files that manifested itself on NixOS. Thx, Laura Hausmann. 1.20.8 Updated deps: install-artifact-from-github. A default HTTPS agent is used for fetching precompiled artifacts avoiding unnecessary long wait times. 1.20.7 Added more absail-cpp files that manifested itself on ARM Alpine. Thx, Laura Hausmann. 1.20.6 Updated deps, notably node-gyp. 1.20.5 Updated deps, added Node 21 and retired Node 16 as pre-compilation targets. 1.20.4 Updated deps. Fix: the 2nd argument of the constructor overrides flags. Thx, gost-serb. 1.20.3 Fix: subsequent numbers are incorporated into group if they would form a legal group reference. Thx, Oleksii Vasyliev. 1.20.2 Fix: added a missing C++ file, which caused a bug on Alpine Linux. Thx, rbitanga-manticore. 1.20.1 Fix: files included in the npm package to build the C++ code. 1.20.0 Updated RE2. New version uses abseil-cpp and required the adaptation work. Thx, Stefano Rivera. 1.19.2 Bugfix: infinite loop in matchAll() with empty matches. Thx, ziyunfei. 1.19.1 Bugfix: indices for the d flag when lastIndex is non zero. Bugfix: the match result. Thx, teebu. 1.19.0 Added hasIndices AKA the d flag. Thx, teebu. 1.18.3 Fixed bug with non-matched groups. Thx, Dan Setterquist. 1.18.2 Reference to the binary module by its full name. 1.18.1 Support for Node 16, 18, 20 + Darwin arm64 precompiled binaries. 1.18.0 Modified TS bindings, added a type test (thx, Kenichi Kamiya and Jamie Magee). 1.17.8 Updated deps, added Node 19 as a pre-compilation target. 1.17.6 Implemented dotAll. Thx Michael Kriese. 1.17.5 Updated deps, updated test/build targets, implemented matchAll() (thx, ThePendulum and David Sichau). 1.17.4 Updated deps. 1.17.3 Fixed bug with zero-length replacements. 1.17.2 Added support for the enhanced local mirroring by updating install-artifact-from-github. 1.17.1 Fix for lastIndex for U+10000 - U+10FFFF UTF characters. Thx, omg. 1.17.0 Updated GYP, added support for Node 17, updated deps. 1.16.0 Updated the compiler (thx, Sergei Dyshel), updated GYP, removed support for Node 10, added support for Node 16, updated TS bindings (thx, BannerBomb). 1.15.9 Updated deps. 1.15.8 Updated deps. 1.15.7 Updated deps. 1.15.6 Technical release: less dependencies for the build. 1.15.5 Updated deps. Fixed a node2nix-related problem (thx malte-v). 1.15.4 Updated deps. Fixed a yarn-related bug (thx Michael Kriese). 1.15.3 Extracted caching artifacts to separate packages. Added support for RE2DOWNLOADMIRROR environment variable for precompiled artifact download during installation. 1.15.2 Added linux-musl target for precompiled images (thx Uzlopak). 1.15.1 Refreshed dependencies, updated the verification check on installation, general maintenance. 1.15.0 Fix for multiline expressions (thx Frederic Rudman), toString() uses source now, updated deps. 1.14.0 New delivery mechanism for binary artifacts (thx Brandon Kobel for the idea and the research) + minor fix to eliminate warnings on Windows. 1.13.1 Fix for Windows builds. 1.13.0 Got rid of a single static variable to support multithreading. 1.12.1 Updated re2 to the latest version. 1.12.0 Updated the way RE2 objects are constructed. 1.11.0 Updated the way to initialize the extension (thx BannerBomb). 1.10.5 Bugfix for optional groups (thx Josh Yudaken), the latest version of re2. 1.10.4 Technical release: even better TypeScript types (thx Louis Brann). 1.10.3 Technical release: missing reference to TS types (thx Jamie Magee). 1.10.2 Technical release: added TypeScript types (thx Jamie Magee). 1.10.1 Updated re2 to the latest version (thx Jamie Magee), dropped Node 6. 1.10.0 Added back support for Node 6 and Node 8. Now Node 6-12 is supported. 1.9.0 Refreshed dependencies to support Node 12. Only versions 10-12 are supported now (v8 restrictions). For older versions use node-re2@1.8. 1.8.4 Refreshed dependencies, removed unistd.h to compile on Windows. 1.8.3 Refreshed dependencies, removed suppression of some warnings. 1.8.2 Bugfix to support the null prototype for groups. Thx Exter-N. 1.8.1 Bugfix for better source escaping. 1.8.0 Clarified Unicode support, added unicode flag, added named groups — thx Exter-N! Bugfixes — thx Barak Amar. 1.7.0 Implemented sticky and flags + bug fixes + more tests. Thx Exter-N. 1.6.2 Bugfix for a prototype access. Thx Exter-N. 1.6.1 Returned support for node 4 LTS. Thx Kannan Goundan. 1.6.0 Added well-known symbol-based methods of ES6. Refreshed NAN. 1.5.0 Bugfixes, error checks, better docs. Thx Jamie Davis, and omg. 1.4.1 Minor corrections in README. 1.4.0 Use re2 as a git submodule. Thx Ben James. 1.3.3 Refreshed dependencies. 1.3.2 Updated references in README (re2 was moved to github). 1.3.1 Refreshed dependencies, new Travis-CI config. 1.3.0 Upgraded NAN to 1.6.3, now we support node.js 0.10.36, 0.12.0, and io.js 1.3.0. Thx Reid Burke! 1.2.0 Documented getUtfXLength() functions. Added support for \\c and \\u commands. 1.1.1 Minor corrections in README. 1.1.0 Buffer-based API is public. Unicode is fully supported. 1.0.0 Implemented all RegExp methods, and all relevant String methods. 0.9.0 The initial public release."
+      "text": "The recent history is in the project's README. This is the most complete history: Version Notes --------- ------- 1.25.1 Security fix (GHSA-8hcv-x26h-mcgp): a global replace() using an output-amplifying template ($' or $ ) on large input could build a result exceeding V8's maximum string length, which previously aborted the process with an uncatchable SIGABRT. Every result path in the C++ replace implementation now checks the returned MaybeLocal and throws a catchable RangeError: Invalid string length, matching the built-in regular-expression engine. Also updated tape-six. 1.25.0 Added all Unicode 17.0.0 property classes including binary properties and ScriptExtensions (#226). New maxMem option for RE2.Set to compile larger pattern sets that exceed the default 8 MiB DFA budget. Faster matching on pure-ASCII inputs via an offset fast path (26× on deep matches). Narrowed supported Node.js to ^22.22.2 \\ \\ ^24.15.0 \\ \\ >=26.0.0 (drops Node 25.x and older patch ranges), mirroring node-gyp 13 which fixes a Node 26 build on Windows. Updated node-gyp to 13, Abseil to 20260526.0, and all dev dependencies. Documented npm 12's install-script approval requirement. Restructured LICENSE (#258). 1.24.1 Updated nan to 2.27.0 and migrated the remaining V8 14.6 APIs (String::Utf8Length / WriteUtf8 → V2, Context::GetIsolate() → Isolate::GetCurrent()) to add Node 26 to the supported runtime matrix. 1.24.0 Fixed multi-threaded crash in worker threads (#235). Added named import: import {RE2} from 're2'. Added CJS test. Updated docs and dependencies. 1.23.3 Updated Abseil and dev dependencies. 1.23.2 Updated dev dependencies. 1.23.1 Updated Abseil and dev dependencies. 1.23.0 Updated all dependencies, upgraded tooling. New feature: RE2.Set (thx, Wes). 1.22.3 Technical release: upgraded QEMU emulations to native ARM runners to speed up the build process. 1.22.2 Updated all dependencies and the list of pre-compiled targets: Node 20, 22, 24, 25 (thx, Jiayu Liu). 1.22.1 Added support for translation of scripts as Unicode classes. 1.22.0 Added support for translation of Unicode classes (thx, John Livingston). Added attestations. 1.21.5 Updated all dependencies and the list of pre-compiled targets. Fixed minor bugs. C++ style fix (thx, Benjamin Brienen). Added Windows 11 ARM build runner (thx, Kagami Sascha Rosylight). 1.21.4 Fixed a regression reported by caroline-matsec, thx! Added pre-compilation targets for Alpine Linux on ARM. Updated deps. 1.21.3 Fixed an empty string regression reported by Rhys Arkins, thx! Updated deps. 1.21.2 Fixed another memory regression reported by matthewvalentine, thx! Updated deps. Added more tests and benchmarks. 1.21.1 Fixed a memory regression reported by matthewvalentine, thx! Updated deps. 1.21.0 Fixed the performance problem reported by matthewvalentine (thx!). The change improves performance for multiple use cases. 1.20.12 Updated deps. Maintenance chores. Fixes for buffer-related bugs: exec() index (reported by matthewvalentine, thx) and match() index. 1.20.11 Updated deps. Added support for Node 22 (thx, Elton Leong). 1.20.10 Updated deps. Removed files the pack used for development (thx, Haruaki OTAKE). Added arm64 Linux prebilds (thx, Christopher M). Fixed non-npm corepack problem (thx, Steven). 1.20.9 Updated deps. Added more absail-cpp files that manifested itself on NixOS. Thx, Laura Hausmann. 1.20.8 Updated deps: install-artifact-from-github. A default HTTPS agent is used for fetching precompiled artifacts avoiding unnecessary long wait times. 1.20.7 Added more absail-cpp files that manifested itself on ARM Alpine. Thx, Laura Hausmann. 1.20.6 Updated deps, notably node-gyp. 1.20.5 Updated deps, added Node 21 and retired Node 16 as pre-compilation targets. 1.20.4 Updated deps. Fix: the 2nd argument of the constructor overrides flags. Thx, gost-serb. 1.20.3 Fix: subsequent numbers are incorporated into group if they would form a legal group reference. Thx, Oleksii Vasyliev. 1.20.2 Fix: added a missing C++ file, which caused a bug on Alpine Linux. Thx, rbitanga-manticore. 1.20.1 Fix: files included in the npm package to build the C++ code. 1.20.0 Updated RE2. New version uses abseil-cpp and required the adaptation work. Thx, Stefano Rivera. 1.19.2 Bugfix: infinite loop in matchAll() with empty matches. Thx, ziyunfei. 1.19.1 Bugfix: indices for the d flag when lastIndex is non zero. Bugfix: the match result. Thx, teebu. 1.19.0 Added hasIndices AKA the d flag. Thx, teebu. 1.18.3 Fixed bug with non-matched groups. Thx, Dan Setterquist. 1.18.2 Reference to the binary module by its full name. 1.18.1 Support for Node 16, 18, 20 + Darwin arm64 precompiled binaries. 1.18.0 Modified TS bindings, added a type test (thx, Kenichi Kamiya and Jamie Magee). 1.17.8 Updated deps, added Node 19 as a pre-compilation target. 1.17.6 Implemented dotAll. Thx Michael Kriese. 1.17.5 Updated deps, updated test/build targets, implemented matchAll() (thx, ThePendulum and David Sichau). 1.17.4 Updated deps. 1.17.3 Fixed bug with zero-length replacements. 1.17.2 Added support for the enhanced local mirroring by updating install-artifact-from-github. 1.17.1 Fix for lastIndex for U+10000 - U+10FFFF UTF characters. Thx, omg. 1.17.0 Updated GYP, added support for Node 17, updated deps. 1.16.0 Updated the compiler (thx, Sergei Dyshel), updated GYP, removed support for Node 10, added support for Node 16, updated TS bindings (thx, BannerBomb). 1.15.9 Updated deps. 1.15.8 Updated deps. 1.15.7 Updated deps. 1.15.6 Technical release: less dependencies for the build. 1.15.5 Updated deps. Fixed a node2nix-related problem (thx malte-v). 1.15.4 Updated deps. Fixed a yarn-related bug (thx Michael Kriese). 1.15.3 Extracted caching artifacts to separate packages. Added support for RE2DOWNLOADMIRROR environment variable for precompiled artifact download during installation. 1.15.2 Added linux-musl target for precompiled images (thx Uzlopak). 1.15.1 Refreshed dependencies, updated the verification check on installation, general maintenance. 1.15.0 Fix for multiline expressions (thx Frederic Rudman), toString() uses source now, updated deps. 1.14.0 New delivery mechanism for binary artifacts (thx Brandon Kobel for the idea and the research) + minor fix to eliminate warnings on Windows. 1.13.1 Fix for Windows builds. 1.13.0 Got rid of a single static variable to support multithreading. 1.12.1 Updated re2 to the latest version. 1.12.0 Updated the way RE2 objects are constructed. 1.11.0 Updated the way to initialize the extension (thx BannerBomb). 1.10.5 Bugfix for optional groups (thx Josh Yudaken), the latest version of re2. 1.10.4 Technical release: even better TypeScript types (thx Louis Brann). 1.10.3 Technical release: missing reference to TS types (thx Jamie Magee). 1.10.2 Technical release: added TypeScript types (thx Jamie Magee). 1.10.1 Updated re2 to the latest version (thx Jamie Magee), dropped Node 6. 1.10.0 Added back support for Node 6 and Node 8. Now Node 6-12 is supported. 1.9.0 Refreshed dependencies to support Node 12. Only versions 10-12 are supported now (v8 restrictions). For older versions use node-re2@1.8. 1.8.4 Refreshed dependencies, removed unistd.h to compile on Windows. 1.8.3 Refreshed dependencies, removed suppression of some warnings. 1.8.2 Bugfix to support the null prototype for groups. Thx Exter-N. 1.8.1 Bugfix for better source escaping. 1.8.0 Clarified Unicode support, added unicode flag, added named groups — thx Exter-N! Bugfixes — thx Barak Amar. 1.7.0 Implemented sticky and flags + bug fixes + more tests. Thx Exter-N. 1.6.2 Bugfix for a prototype access. Thx Exter-N. 1.6.1 Returned support for node 4 LTS. Thx Kannan Goundan. 1.6.0 Added well-known symbol-based methods of ES6. Refreshed NAN. 1.5.0 Bugfixes, error checks, better docs. Thx Jamie Davis, and omg. 1.4.1 Minor corrections in README. 1.4.0 Use re2 as a git submodule. Thx Ben James. 1.3.3 Refreshed dependencies. 1.3.2 Updated references in README (re2 was moved to github). 1.3.1 Refreshed dependencies, new Travis-CI config. 1.3.0 Upgraded NAN to 1.6.3, now we support node.js 0.10.36, 0.12.0, and io.js 1.3.0. Thx Reid Burke! 1.2.0 Documented getUtfXLength() functions. Added support for \\c and \\u commands. 1.1.1 Minor corrections in README. 1.1.0 Buffer-based API is public. Unicode is fully supported. 1.0.0 Implemented all RegExp methods, and all relevant String` methods. 0.9.0 The initial public release."
     },
     {
       "id": 40,
@@ -525,198 +525,6 @@
       "heading": "Updating a vendored dependency",
       "anchor": "updating-a-vendored-dependency",
       "text": "To update a vendored dependency (e.g., google/re2): cd vendor/re2 git checkout TAG # e.g., git checkout 2022-06-01"
-    },
-    {
-      "id": 65,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "node-re2",
-      "anchor": "node-re2-",
-      "text": "[npm-img]: https://img.shields.io/npm/v/re2.svg [npm-url]: https://npmjs.org/package/re2 This project provides Node.js bindings for RE2: a fast, safe alternative to backtracking regular expression engines written by Russ Cox in C++. To learn more about RE2, start with Regular Expression Matching in the Wild. More resources are on his Implementing Regular Expressions page. RE2's regular expression language is almost a superset of what RegExp provides (see Syntax), but it lacks backreferences and lookahead assertions. See below for details. RE2 always works in Unicode mode — character codes are interpreted as Unicode code points, not as binary values of UTF-16. See RE2.unicodeWarningLevel below for details. RE2 emulates standard RegExp, making it a practical drop-in replacement in most cases. It also provides String-based regular expression methods. The constructor accepts RegExp directly, honoring all properties. It can work with Node.js Buffers directly, reducing overhead and making processing of long files fast. The project is a C++ addon built with nan. It cannot be used in web browsers. All documentation is in this README and in the wiki."
-    },
-    {
-      "id": 66,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Why use node-re2?",
-      "anchor": "why-use-node-re2",
-      "text": "The built-in Node.js regular expression engine can run in exponential time with a special combination: A vulnerable regular expression \"Evil input\" This can lead to what is known as a Regular Expression Denial of Service (ReDoS). To check if your regular expressions are vulnerable, try one of these projects: rxxr2 safe-regex Neither project is perfect. node-re2 protects against ReDoS by evaluating patterns in RE2 instead of the built-in regex engine. To run the bundled benchmark (make sure node-re2 is built first): npx nano-bench bench/bad-pattern.mjs"
-    },
-    {
-      "id": 67,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Standard features",
-      "anchor": "standard-features",
-      "text": "RE2 objects are created just like RegExp: [new RE2(pattern[, flags])](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/RegExp) Supported flags: g (global), i (ignoreCase), m (multiline), s (dotAll), u (unicode, always on), y (sticky), d (hasIndices). Supported properties: re2.lastIndex re2.global re2.ignoreCase re2.multiline re2.dotAll re2.unicode — always true; see details below. re2.sticky re2.hasIndices re2.source re2.flags Supported methods: re2.exec(str) re2.test(str) re2.toString() Well-known symbol-based methods are supported (see Symbols): re2[Symbol.match](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/Symbol/match) re2[Symbol.matchAll](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/Symbol/matchAll) re2[Symbol.search](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/Symbol/search) re2[Symbol.replace](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/Symbol/replace) re2[Symbol.split](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/Symbol/split) This lets you use RE2 instances on strings directly, just like RegExp: const re = new RE2('1'); '213'.match(re); // [ '1', index: 1, input: '213' ] '213'.search(re); // 1 '213'.replace(re, '+'); // 2+3 '213'.split(re); // [ '2', '3' ] Array.from('2131'.matchAll(new RE2('1', 'g'))); // matchAll requires the g flag // [['1', index: 1, input: '2131'], ['1', index: 3, input: '2131']] Named groups are supported."
-    },
-    {
-      "id": 68,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Extensions",
-      "anchor": "extensions",
-      "text": "Extensions"
-    },
-    {
-      "id": 69,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Shortcut construction",
-      "anchor": "shortcut-construction",
-      "text": "RE2 can be created from a regular expression: const re1 = new RE2(/ab/ig); // from a RegExp object const re2 = new RE2(re1); // from another RE2 object"
-    },
-    {
-      "id": 70,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "String methods",
-      "anchor": "string-methods",
-      "text": "RE2 provides the standard String regex methods with swapped receiver and argument: re2.match(str) See str.match(regexp) re2.replace(str, newSubStr|function) See str.replace(regexp, newSubStr|function) re2.search(str) See str.search(regexp) re2.split(str[, limit]) See [str.split(regexp[, limit])](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/String/split) These methods are also available as well-known symbol-based methods for transparent use with ES6 string/regex machinery."
-    },
-    {
-      "id": 71,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Buffer support",
-      "anchor": "buffer-support",
-      "text": "Most methods accept Buffers instead of strings for direct UTF-8 processing: re2.exec(buf) re2.test(buf) re2.match(buf) re2.search(buf) re2.split(buf[, limit]) re2.replace(buf, replacer) Differences from string-based versions: All buffers are assumed to be encoded as UTF-8 (ASCII is a proper subset of UTF-8). Results are Buffer objects, even in composite objects. Convert with buf.toString(). All offsets and lengths are in bytes, not characters (each UTF-8 character occupies 1–4 bytes). This lets you slice buffers directly without costly character-to-byte recalculations. When re2.replace() is used with a replacer function, the replacer receives string arguments and character offsets by default. Set useBuffers to true on the function to receive byte offsets instead: function strReplacer(match, offset, input) { // typeof match == \"string\" return \"<= \" + offset + \" characters|\"; } RE2(\"б\").replace(\"абв\", strReplacer); // \"а<= 1 characters|в\" function bufReplacer(match, offset, input) { // typeof match == \"string\" return \"<= \" + offset + \" bytes|\"; } bufReplacer.useBuffers = true; RE2(\"б\").replace(\"абв\", bufReplacer); // \"а<= 2 bytes|в\" This works for both string and buffer inputs. Buffer input produces buffer output; string input produces string output."
-    },
-    {
-      "id": 72,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "RE2.Set",
-      "anchor": "re2set",
-      "text": "Use RE2.Set when the same string must be tested against many patterns. It builds a single automaton and frequently beats running individual regular expressions one by one. While test() can be simulated by combining patterns with |, match() returns which patterns matched — something a single regular expression cannot do. new RE2.Set(patterns[, flagsOrOptions][, options]) patterns is any iterable of strings, Buffers, RegExp, or RE2 instances; flags (if provided) apply to the whole set. flagsOrOptions can be a string/Buffer with standard flags (i, m, s, u, g, y, d). options.anchor can be 'unanchored' (default), 'start', or 'both'. options.maxMem is the DFA memory budget in bytes (positive integer). Default is 8 MiB — raise it to compile sets that would otherwise fail with \"RE2.Set could not be compiled.\". set.test(str) returns true if any pattern matches and false otherwise. set.match(str) returns an array of indexes of matching patterns. This is an array of integer indices of patterns that matched sorted in ascending order. If no patterns matched, an empty array is returned. Read-only properties: set.size (number of patterns), set.flags (RegExp flags as a string), set.anchor (anchor mode as a string) set.source (all patterns joined with | as a string), set.sources (individual pattern sources as an array of strings) set.maxMem (number) — effective DFA memory budget in bytes It is based on RE2::Set. Example: const routes = new RE2.Set([ '^/users/\\\\d+$', '^/posts/\\\\d+$' ], 'i', {anchor: 'start'}); routes.test('/users/7'); // true routes.match('/posts/42'); // [1] routes.sources; // ['^/users/\\\\d+$', '^/posts/\\\\d+$'] routes.toString(); // '/^/users/\\\\d+$|^/posts/\\\\d+$/iu' To run the bundled benchmark (make sure node-re2 is built first): npx nano-bench bench/set-match.mjs"
-    },
-    {
-      "id": 73,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Calculate length",
-      "anchor": "calculate-length",
-      "text": "Two helpers convert between UTF-8 and UTF-16 sizes: RE2.getUtf8Length(str) — byte size needed to encode a string as a UTF-8 buffer. RE2.getUtf16Length(buf) — character count needed to decode a UTF-8 buffer as a string."
-    },
-    {
-      "id": 74,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Property: internalSource",
-      "anchor": "property-internalsource",
-      "text": "source emulates the standard RegExp property and can recreate an identical RE2 or RegExp instance. To inspect the RE2-translated pattern (useful for debugging), use the read-only internalSource property."
-    },
-    {
-      "id": 75,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Unicode warning level",
-      "anchor": "unicode-warning-level",
-      "text": "RE2 always works in Unicode mode. In most cases this is either invisible or preferred. For applications that need tight control, the static property RE2.unicodeWarningLevel governs what happens when a non-Unicode regular expression is created. If a regular expression lacks the u flag, it is added silently by default: const x = /./; x.flags; // '' const y = new RE2(x); y.flags; // 'u' Values of RE2.unicodeWarningLevel: 'nothing' (default) — silently add u. 'warnOnce' — warn once, then silently add u. Assigning this value resets the one-time flag. 'warn' — warn every time, still add u. 'throw' — throw SyntaxError. Any other value is silently ignored, leaving the previous value unchanged. Warnings and exceptions help audit an application for stray non-Unicode regular expressions. RE2.unicodeWarningLevel is global. Be careful in multi-threaded environments — it is shared across threads."
-    },
-    {
-      "id": 76,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "How to install",
-      "anchor": "how-to-install",
-      "text": "npm install re2 The project works with other package managers but is not tested with them. See the wiki for notes on yarn and pnpm."
-    },
-    {
-      "id": 77,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Supported Node.js versions",
-      "anchor": "supported-nodejs-versions",
-      "text": "re2 supports the Node.js versions declared in its engines field: ^22.22.2 || ^24.15.0 || >=26.0.0 As of 1.25.0 this range was narrowed to mirror node-gyp 13, which re2 builds with (and which fixes a Node 26 build on Windows): Node 25.x and the older 22.0–22.22.1 / 24.0–24.14 patch ranges are no longer supported. Use a current release of an active line — Node 22 (≥ 22.22.2), 24 (≥ 24.15.0), or 26 and later."
-    },
-    {
-      "id": 78,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Install scripts (npm 12+)",
-      "anchor": "install-scripts-npm-12",
-      "text": "re2 downloads or builds its native binary in an install script. Starting with npm 12 (July 2026), npm does not run dependency install scripts unless the package is listed in the allowScripts field of your project's package.json — without it, npm install re2 fails with ESTRICTALLOWSCRIPTS. npm 11.16+ still runs the scripts but prints a warning. Allow re2 before installing: npm pkg set allowScripts.re2=true --json npm install re2 Or use npm's approval tooling — note that npm approve-scripts only matches installed packages, so under npm 12 the package has to be installed with scripts skipped first: npm install re2 --ignore-scripts npm approve-scripts re2 npm rebuild re2 npm approve-scripts pins the approval to the installed version, so version updates ask again; pass --no-allow-scripts-pin (or use the allowScripts.re2=true form above) to allow all versions. No other package in re2's dependency tree runs install scripts. For the full story see NPM 12 and install scripts and GitHub's official announcement of the npm v12 breaking changes."
-    },
-    {
-      "id": 79,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Precompiled artifacts",
-      "anchor": "precompiled-artifacts",
-      "text": "The install script attempts to download a prebuilt artifact from GitHub Releases. Override the download location with the RE2DOWNLOADMIRROR environment variable. If the download fails, the script builds RE2 locally using node-gyp."
-    },
-    {
-      "id": 80,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "How to use",
-      "anchor": "how-to-use",
-      "text": "It is used just like RegExp. const RE2 = require('re2'); // with default flags let re = new RE2('a(b)'); let result = re.exec('abbc'); console.log(result[0]); // 'abb' console.log(result[1]); // 'bb' result = re.exec('aBbC'); console.log(result[0]); // 'a' console.log(result[1]); // '' // with explicit flags re = new RE2('a(b)', 'i'); result = re.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // from regular expression object const regexp = new RegExp('a(b)', 'i'); re = new RE2(regexp); result = re.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // from regular expression literal re = new RE2(/a(b)/i); result = re.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // from another RE2 object const rex = new RE2(re); result = rex.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // shortcut result = new RE2('ab').exec('abba'); // factory result = RE2('ab').exec('abba');"
-    },
-    {
-      "id": 81,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Limitations (things RE2 does not support)",
-      "anchor": "limitations-things-re2-does-not-support",
-      "text": "RE2 avoids any regular expression features that require worst-case exponential time to evaluate. The most notable missing features are backreferences and lookahead assertions. If your application uses them, you should continue to use RegExp — but since they are fundamentally vulnerable to ReDoS, consider replacing them. RE2 throws SyntaxError for unsupported features. Wrap RE2 declarations in a try-catch to fall back to RegExp: let re = /(a)+(b)/; try { re = new RE2(re); // use RE2 as a drop-in replacement } catch (e) { // use the original RegExp } const result = re.exec(sample); RE2 may also behave differently from the built-in engine in corner cases."
-    },
-    {
-      "id": 82,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Backreferences",
-      "anchor": "backreferences",
-      "text": "RE2 does not support backreferences — numbered references to previously matched groups (\\1, \\2, etc.). Example: /(cat|dog)\\1/.test(\"catcat\"); // true /(cat|dog)\\1/.test(\"dogdog\"); // true /(cat|dog)\\1/.test(\"catdog\"); // false /(cat|dog)\\1/.test(\"dogcat\"); // false"
-    },
-    {
-      "id": 83,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Lookahead assertions",
-      "anchor": "lookahead-assertions",
-      "text": "RE2 does not support lookahead assertions, which make a match depend on subsequent contents. /abc(?=def)/; // match abc only if it is followed by def /abc(?!def)/; // match abc only if it is not followed by def"
-    },
-    {
-      "id": 84,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Mismatched behavior",
-      "anchor": "mismatched-behavior",
-      "text": "RE2 and the built-in engine may disagree in edge cases. Verify your regular expressions before switching. They should work in the vast majority of cases. Example: const RE2 = require('re2'); const pattern = '(?:(a)|(b)|(c))+'; const builtin = new RegExp(pattern); const re2 = new RE2(pattern); const input = 'abc'; const bires = builtin.exec(input); const re2res = re2.exec(input); console.log('bires: ' + bires); // prints: bires: abc,,,c console.log('re2res : ' + re2res); // prints: re2res : abc,a,b,c"
-    },
-    {
-      "id": 85,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Unicode",
-      "anchor": "unicode",
-      "text": "RE2 always works in Unicode mode. See RE2.unicodeWarningLevel above for details."
-    },
-    {
-      "id": 86,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Unicode classes \\p{...} and \\P{...}",
-      "anchor": "unicode-classes-p-and-p",
-      "text": "node-re2 follows MDN's Unicode character class escape reference — the same set of property escapes that JavaScript's native RegExp accepts with the u flag. Supported categories: GeneralCategory — both short names (e.g., \\p{L}, \\p{Lu}) and long names (e.g., \\p{Letter}, \\p{UppercaseLetter}). The gc= and GeneralCategory= prefixes also work: \\p{gc=Letter}, \\p{GeneralCategory=Letter}. Script — e.g., \\p{Script=Latin}, \\p{sc=Cyrillic}. ISO 15924 four-letter codes are accepted as well: \\p{sc=Latn}. ScriptExtensions — e.g., \\p{ScriptExtensions=Hani}, \\p{scx=Latn}. Matches characters whose ScriptExtensions list includes the named script (a superset of Script=). Binary properties — the full ECMAScript set of binary properties, including: Alphabetic, ASCII, ASCIIHexDigit, HexDigit, WhiteSpace, Math, Dash, Diacritic, QuotationMark, BidiMirrored, BidiControl, DefaultIgnorableCodePoint Lowercase, Uppercase, Cased, CaseIgnorable, ChangesWhenLowercased, ChangesWhenUppercased, ChangesWhenCasefolded, ChangesWhenCasemapped, ChangesWhenTitlecased, ChangesWhenNFKCCasefolded IDStart, IDContinue, XIDStart, XIDContinue, PatternSyntax, PatternWhiteSpace Emoji, EmojiPresentation, EmojiModifier, EmojiModifierBase, EmojiComponent, ExtendedPictographic, RegionalIndicator GraphemeBase, GraphemeExtend, Extender, VariationSelector, JoinControl, LogicalOrderException, SentenceTerminal, TerminalPunctuation, SoftDotted, Radical, UnifiedIdeograph, Ideographic, IDSBinaryOperator, IDSTrinaryOperator, NoncharacterCodePoint, Deprecated, Any, Assigned Short aliases listed in PropertyAliases.txt are accepted alongside the canonical names: \\p{Alpha} ≡ \\p{Alphabetic}, \\p{Hex} ≡ \\p{HexDigit}, \\p{Lower} ≡ \\p{Lowercase}, etc. The negated form \\P{...} and use inside character classes ([\\p{L}\\p{Emoji}], [^\\p{ASCII}]) work for every category. Not supported: Properties of Strings (\\p{BasicEmoji}, \\p{RGIEmoji}, etc.). These match multi-codepoint sequences and require the v flag, which RE2 does not model. Tables are baked in at build time from Unicode 17.0. To target a newer Unicode version, bump @unicode/unicode-XX.X.X in devDependencies and run node scripts/gen-unicode-properties.mjs."
-    },
-    {
-      "id": 87,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "Release history",
-      "anchor": "release-history",
-      "text": "1.25.0 Full Unicode 17.0.0 property classes (Fixes #226). New maxMem option for RE2.Set. Faster matching on pure-ASCII inputs. Narrowed Node support — drops Node 25.x and older patch releases. 1.24.1 Support for Node 22, 24, 26 + precompiled binaries. 1.24.0 Fixed multi-threaded crash in worker threads (#235). Added named import: import {RE2} from 're2'. Added CJS test. Updated docs and dependencies. 1.23.3 Updated Abseil and dev dependencies. 1.23.2 Updated dev dependencies. 1.23.1 Updated Abseil and dev dependencies. 1.23.0 Updated all dependencies, upgraded tooling. New feature: RE2.Set (thx, Wes). 1.22.3 Technical release: upgraded QEMU emulations to native ARM runners to speed up the build process. 1.22.2 Updated all dependencies and the list of pre-compiled targets: Node 20, 22, 24, 25 (thx, Jiayu Liu). 1.22.1 Added support for translation of scripts as Unicode classes. 1.22.0 Added support for translation of Unicode classes (thx, John Livingston). Added attestations. 1.21.5 Updated all dependencies and the list of pre-compiled targets. Fixed minor bugs. C++ style fix (thx, Benjamin Brienen). Added Windows 11 ARM build runner (thx, Kagami Sascha Rosylight). 1.21.4 Fixed a regression reported by caroline-matsec, thx! Added pre-compilation targets for Alpine Linux on ARM. Updated deps. 1.21.3 Fixed an empty string regression reported by Rhys Arkins, thx! Updated deps. 1.21.2 Fixed another memory regression reported by matthewvalentine, thx! Updated deps. Added more tests and benchmarks. 1.21.1 Fixed a memory regression reported by matthewvalentine, thx! Updated deps. 1.21.0 Fixed the performance problem reported by matthewvalentine (thx!). The change improves performance for multiple use cases. 1.20.12 Updated deps. Maintenance chores. Fixes for buffer-related bugs: exec() index (reported by matthewvalentine, thx) and match() index. 1.20.11 Updated deps. Added support for Node 22 (thx, Elton Leong). 1.20.10 Updated deps. Removed files the pack used for development (thx, Haruaki OTAKE). Added arm64 Linux prebilds (thx, Christopher M). Fixed non-npm corepack problem (thx, Steven). 1.20.9 Updated deps. Added more absail-cpp files that manifested itself on NixOS. Thx, Laura Hausmann. 1.20.8 Updated deps: install-artifact-from-github. A default HTTPS agent is used for fetching precompiled artifacts avoiding unnecessary long wait times. 1.20.7 Added more absail-cpp files that manifested itself on ARM Alpine. Thx, Laura Hausmann. 1.20.6 Updated deps, notably node-gyp. 1.20.5 Updated deps, added Node 21 and retired Node 16 as pre-compilation targets. 1.20.4 Updated deps. Fix: the 2nd argument of the constructor overrides flags. Thx, gost-serb. 1.20.3 Fix: subsequent numbers are incorporated into group if they would form a legal group reference. Thx, Oleksii Vasyliev. 1.20.2 Fix: added a missing C++ file, which caused a bug on Alpine Linux. Thx, rbitanga-manticore. 1.20.1 Fix: files included in the npm package to build the C++ code. 1.20.0 Updated RE2. New version uses abseil-cpp and required the adaptation work. Thx, Stefano Rivera. The rest can be consulted in the project's wiki Release history."
-    },
-    {
-      "id": 88,
-      "page": "../blob/master/README.md",
-      "title": "node-re2",
-      "heading": "License",
-      "anchor": "license",
-      "text": "BSD-3-Clause"
     }
   ]
 }
