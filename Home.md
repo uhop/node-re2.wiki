@@ -55,4 +55,4 @@ To learn more about RE2, start with [Regular Expression Matching in the Wild](ht
 `RE2` emulates standard `RegExp`, making it a practical drop-in replacement in most cases.
 The constructor accepts `RegExp` directly, honoring all properties.
 
-It works with [Node.js Buffers](https://nodejs.org/api/buffer.html) directly, reducing overhead and making processing of long files fast.
+It works with binary data directly — [Node.js Buffers](https://nodejs.org/api/buffer.html), typed arrays, `DataView`, `ArrayBuffer`, `SharedArrayBuffer` — reducing overhead and making processing of long files fast.
