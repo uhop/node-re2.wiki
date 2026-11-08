@@ -112,6 +112,30 @@
     },
     {
       "id": 13,
+      "page": "Helpers",
+      "title": "Helpers",
+      "heading": "Helpers",
+      "anchor": "helpers",
+      "text": "RE2 adds two static helpers and one property to the RegExp interface. const RE2 = require('re2'); RE2.getUtf8Length('привет'); // 12 RE2.getUtf16Length(Buffer.from('привет')); // 6 new RE2(/\\p{Letter}+/u).internalSource; // '\\\\pL+'"
+    },
+    {
+      "id": 14,
+      "page": "Helpers",
+      "title": "Helpers",
+      "heading": "Calculate length",
+      "anchor": "calculate-length",
+      "text": "Two helpers convert between UTF-8 and UTF-16 sizes: RE2.getUtf8Length(str) — byte size needed to encode a string as a UTF-8 buffer. RE2.getUtf16Length(buf) — character count needed to decode a UTF-8 buffer as a string."
+    },
+    {
+      "id": 15,
+      "page": "Helpers",
+      "title": "Helpers",
+      "heading": "Property: internalSource",
+      "anchor": "property-internalsource",
+      "text": "source emulates the standard RegExp property and can recreate an identical RE2 or RegExp instance. To inspect the RE2-translated pattern, which is useful for debugging, use the read-only internalSource property."
+    },
+    {
+      "id": 16,
       "page": "Home",
       "title": "node-re2",
       "heading": "node-re2",
@@ -119,7 +143,7 @@
       "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [node-ci-img]: https://github.com/uhop/node-re2/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/node-re2/actions/workflows/tests.yml [npm-img]: https://img.shields.io/npm/v/re2.svg [npm-url]: https://npmjs.org/package/re2"
     },
     {
-      "id": 14,
+      "id": 17,
       "page": "Home",
       "title": "node-re2",
       "heading": "Search",
@@ -127,15 +151,15 @@
       "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
     },
     {
-      "id": 15,
+      "id": 18,
       "page": "Home",
       "title": "node-re2",
       "heading": "Documentation",
       "anchor": "documentation",
-      "text": "Installing Precompiled versions — how the prebuilt binary is downloaded at install time, and the source-build fallback. Using with pnpm — install notes specific to pnpm. Using with yarn — install notes specific to Yarn. Using Edge cases — limits and differences from the built-in RegExp that you rarely meet. Troubleshooting Problem: ABI mismatch in Electron — rebuilding the addon against Electron's bundled Node ABI. Problem: different build and prod environments — when the machine that builds is not the machine that runs. Problem: installing in a non-ASCII directory — path-encoding pitfalls during the native build. Developers Working on this project — clone with submodules, build, and run the test suite. Research and notes Notes on building alternatives — why WASM and other build approaches were tried and parked. Related projects — the wider RE2 / regex-engine landscape. FilteredRE2 evaluation — assessment of the prefilter-based multi-pattern API. RE2 lookbehinds fork assessment — the EPFL non-backtracking-lookbehind fork, and why it is not vendored. V8 Fast API assessment — why V8's Fast API does not fit (and stays closed under N-API). V8 non-backtracking RegExp engine — V8's experimental linear engine versus RE2. Project Release history — the full release history with dates."
+      "text": "Installing Precompiled versions — how the prebuilt binary is downloaded at install time, and the source-build fallback. Using with pnpm — install notes specific to pnpm. Using with yarn — install notes specific to Yarn. Using Unicode support — the Unicode warning level and the accepted \\p{...} classes. Helpers — length conversion helpers and the internalSource property. Edge cases — limits and differences from the built-in RegExp that you rarely meet. Troubleshooting Problem: ABI mismatch in Electron — rebuilding the addon against Electron's bundled Node ABI. Problem: different build and prod environments — when the machine that builds is not the machine that runs. Problem: installing in a non-ASCII directory — path-encoding pitfalls during the native build. Developers Working on this project — clone with submodules, build, and run the test suite. Research and notes Notes on building alternatives — why WASM and other build approaches were tried and parked. Related projects — the wider RE2 / regex-engine landscape. FilteredRE2 evaluation — assessment of the prefilter-based multi-pattern API. RE2 lookbehinds fork assessment — the EPFL non-backtracking-lookbehind fork, and why it is not vendored. V8 Fast API assessment — why V8's Fast API does not fit (and stays closed under N-API). V8 non-backtracking RegExp engine — V8's experimental linear engine versus RE2. Project Release history — the full release history with dates."
     },
     {
-      "id": 16,
+      "id": 19,
       "page": "Home",
       "title": "node-re2",
       "heading": "About",
@@ -143,7 +167,7 @@
       "text": "This project provides Node.js bindings for RE2: a fast, safe alternative to backtracking regular expression engines written by Russ Cox. To learn more about RE2, start with Regular Expression Matching in the Wild. More resources are on his Implementing Regular Expressions page. RE2's regular expression language is almost a superset of what RegExp provides (see Syntax), but it lacks backreferences and lookahead assertions. See the README for details. RE2 emulates standard RegExp, making it a practical drop-in replacement in most cases. The constructor accepts RegExp directly, honoring all properties. It works with binary data directly — Node.js Buffers, typed arrays, DataView, ArrayBuffer, SharedArrayBuffer — reducing overhead and making processing of long files fast."
     },
     {
-      "id": 17,
+      "id": 20,
       "page": "Notes-on-building-alternatives",
       "title": "The current implementation",
       "heading": "The current implementation",
@@ -151,7 +175,7 @@
       "text": "The current implementation of RE2 bindings uses C++ addons technique. The reason is purely historical: when I started we had no other alternatives. At this moment (March 2024) we have two possible alternatives: Node-API WASM These notes were recorded to document thoughts on alternative implementations, experiments, and attempts made."
     },
     {
-      "id": 18,
+      "id": 21,
       "page": "Notes-on-building-alternatives",
       "title": "The current implementation",
       "heading": "The current implementation",
@@ -159,7 +183,7 @@
       "text": "The current implementation uses custom C++ bindings written with NaN and compiled by node-gyp. The problems with this approach in no particular order: Compiling by users: Users should install all necessary software (Python, a suitable C++ compiler). These dependencies are not described by package.json. They are \"extraband\". If something goes wrong, it is hard to debug. The hardware requirements for compiling can exceed what is required to run the final software. The compilation can take a lot of time making it unsuitable for building short-lived instances. Precompiled binaries: Requires to maintain a build infrastructure. A separate build is required for every combination of ABI (usually a major Node version), OS, and processor architecture. It takes some time to build all combinations. Not all permutations are supported by GitHub Actions runners. Some builds have to be produced manually. Requires storage to keep all rebuild binaries. The storage should be secured. Requires a way to retrieve a required binary. If the binary is missing or cannot function properly, it should be compiled locally. Dependencies: Updating dependencies can lead to updating the code of C++ bindings. New Node versions can trigger updates in NaN, which may require extensive changes in the code. Debugging of C++ addons is still in the Stone Age. Support of alternative platforms: Deno, Bun, WinterJS and web browsers don't support C++ addons."
     },
     {
-      "id": 19,
+      "id": 22,
       "page": "Notes-on-building-alternatives",
       "title": "The current implementation",
       "heading": "Possible alternatives",
@@ -167,7 +191,7 @@
       "text": "WASM Pros: An addon can be compiled once and shipped for all supported platforms. No special build infrastructure. No special retrieval of precompiled binaries. Supported by web browsers, Deno, and Bun. Cons: The compilation target is interpreted and can be slow when running. Support varies. For example, browsers expect an asynchronous loading of WASM files. Node-API: Pros: It does not depend on ABI. Instead, it depends on a Node-API version, which is more conservative and changes less frequently. See Node-API version matrix. It used to be that higher versions supported older versions being strict supersets. It is changing now and rules of support become less clear. Supported by Bun. Cons: It still requires node-gyp and the associated setup locally. It still requires a build infrastructure."
     },
     {
-      "id": 20,
+      "id": 23,
       "page": "Notes-on-building-alternatives",
       "title": "The current implementation",
       "heading": "WASM",
@@ -175,7 +199,7 @@
       "text": "WASM"
     },
     {
-      "id": 21,
+      "id": 24,
       "page": "Notes-on-building-alternatives",
       "title": "The current implementation",
       "heading": "re2-wasm",
@@ -183,7 +207,7 @@
       "text": "There is an alternative RE2 WASM project based on an old version of node-re2: re2-wasm. Theoretically, it can be used as a benchmarking target for a possible WASM-based implementation of RE2. As of now (March 2024) it has not been updated for 2 years. I tried to benchmark it against node-re2 using nano-bench. The results: $ node bench.js re: (\\w+)+$ s: aaaaaaaaaaaaaaaaaaaaaa! measuring (confidence interval: 95%, series: 100, bootstrap samples: 1,000) ... \"re2\": median 581.3ns +12.6ns -9.7ns for 50k iterations in 100 series \"rew\": median 10.4μs +8.4μs -1.2μs for 500 iterations in 100 series The difference is STATISTICALLY SIGNIFICANT! re: (.a){30} s: aaaaaaaaaaaaaaaaaaaaaaaaaaaX measuring (confidence interval: 95%, series: 100, bootstrap samples: 1,000) ... \"re2\": median 659ns +83.7ns -8ns for 50k iterations in 100 series \"rew\": median 91μs +48μs -20μs for 1 iterations in 100 series The difference is STATISTICALLY SIGNIFICANT! As we can see the difference is more than an order of magnitude. For these particular cases, it is 20-150 times slower. Attempting to increase measurement intervals unexpectedly breaks WASM: $ node bench2.js measuring (confidence interval: 95%, series: 1,000, bootstrap samples: 10,000) ... \"re2\": median 574.1ns +12.9ns -5.9ns for 50k iterations in 1,000 series \"rew\": median 1.94ms +1.42ms -0.67ms for 1 iterations in 1,000 series The difference is STATISTICALLY SIGNIFICANT! measuring (confidence interval: 95%, series: 1,000, bootstrap samples: 10,000) ... Cannot enlarge memory arrays to size 16785408 bytes (OOM). Either (1) compile with -s INITIALMEMORY=X with X higher than the current value 16777216, (2) compile with -s ALLOWMEMORYGROWTH=1 which allows increasing the size at runtime, or (3) if you want malloc to return NULL (0) instead of this abort, compile with -s ABORTINGMALLOC=0 /home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:1393 var e = new WebAssembly.RuntimeError(what); ^ RuntimeError: abort(Cannot enlarge memory arrays to size 16785408 bytes (OOM). Either (1) compile with -s INITIALMEMORY=X with X higher than the current value 16777216, (2) compile with -s ALLOWMEMORYGROWTH=1 which allows increasing the size at runtime, or (3) if you want malloc to return NULL (0) instead of this abort, compile with -s ABORTINGMALLOC=0 ) at Error at jsStackTrace (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:1675:19) at stackTrace (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:1692:16) at abort (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:1387:44) at abortOnCannotGrowMemory (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:3521:7) at emscriptenresizeheap (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:3525:7) at wasm://wasm/003466ba:wasm-function[5377]:0xbfea0 at wasm://wasm/003466ba:wasm-function[5372]:0xbdcde at wasm://wasm/003466ba:wasm-function[5259]:0xbb288 at wasm://wasm/003466ba:wasm-function[301]:0x8719 at wasm://wasm/003466ba:wasm-function[3163]:0x7ec85 at abort (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:1393:11) at abortOnCannotGrowMemory (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:3521:7) at emscriptenresizeheap (/home/eugene/Open/temp-re2/nodemodules/re2-wasm/build/wasm/re2.js:3525:7) at wasm://wasm/003466ba:wasm-function[5377]:0xbfea0 at wasm://wasm/003466ba:wasm-function[5372]:0xbdcde at wasm://wasm/003466ba:wasm-function[5259]:0xbb288 at wasm://wasm/003466ba:wasm-function[301]:0x8719 at wasm://wasm/003466ba:wasm-function[3163]:0x7ec85 at wasm://wasm/003466ba:wasm-function[3147]:0x7e6d1 at wasm://wasm/003466ba:wasm-function[3138]:0x7e268 Node.js v21.5.0 We can see that boosting the number of series from 100 to 1,000 significantly slows down re2-wasm for some unknown reason and breaks it later. This alone makes WASM an unsuitable target for mission-critical applications for now (March 2024)."
     },
     {
-      "id": 22,
+      "id": 25,
       "page": "Precompiled-versions",
       "title": "npm 12: approving the install script",
       "heading": "npm 12: approving the install script",
@@ -191,7 +215,7 @@
       "text": "This project is a C++ addon built with NAN and node-gyp. At install time, a precompiled artifact is downloaded via install-artifact-from-github. If you have problems or want to bypass the download, see its wiki. Precompiled artifacts are a convenience — they are not guaranteed for every configuration. Be prepared to compile locally. Make sure all node-gyp dependencies are installed."
     },
     {
-      "id": 23,
+      "id": 26,
       "page": "Precompiled-versions",
       "title": "npm 12: approving the install script",
       "heading": "npm 12: approving the install script",
@@ -199,7 +223,7 @@
       "text": "Starting with npm 12 (July 2026), npm runs dependency install scripts only for packages listed in the allowScripts field of the consuming project's package.json — both the precompiled download and the node-gyp fallback are gated, and an unapproved npm install re2 fails with ESTRICTALLOWSCRIPTS. npm 11.16+ still runs the scripts but warns until approved. See How to install in the README for the approval flows and NPM 12 and install scripts for the full story."
     },
     {
-      "id": 24,
+      "id": 27,
       "page": "Precompiled-versions",
       "title": "npm 12: approving the install script",
       "heading": "Opting out from using pre-compiled versions",
@@ -207,7 +231,7 @@
       "text": "To skip the precompiled download and build locally, set DEVELOPMENTSKIPGETTINGASSET to any non-empty value: DEVELOPMENTSKIPGETTINGASSET=yes npm install"
     },
     {
-      "id": 25,
+      "id": 28,
       "page": "Precompiled-versions",
       "title": "npm 12: approving the install script",
       "heading": "Supported pre-compiled versions",
@@ -215,7 +239,7 @@
       "text": "Builds are provided for Node versions with active security support. See https://endoflife.date/nodejs for the current list. Details: Build matrix: build.yml. Build environments: actions (different distros may be used for broader compatibility). Artifacts: releases."
     },
     {
-      "id": 26,
+      "id": 29,
       "page": "Precompiled-versions",
       "title": "npm 12: approving the install script",
       "heading": "Private mirrors",
@@ -223,7 +247,7 @@
       "text": "Copy existing artifacts from a release or build them yourself. See making local mirrors for details. The following re2-specific environment variables are used: Command-line arg Value :----------------- :------ --host-var RE2DOWNLOADMIRROR --skip-path-var RE2DOWNLOADSKIPPATH --skip-ver-var RE2DOWNLOADSKIPVER Example: RE2DOWNLOADMIRROR=https://local.mirror/vendors/re2 RE2DOWNLOADSKIPPATH=1 npm i"
     },
     {
-      "id": 27,
+      "id": 30,
       "page": "Problem-ABI-mismatch-in-Electron",
       "title": "Problem ABI mismatch in Electron",
       "heading": "Problem ABI mismatch in Electron",
@@ -231,7 +255,7 @@
       "text": "Electron uses different Node environments for building and running applications (#79). This can cause ABI mismatches with native modules. See Using Native Node Modules for background. To fix this, skip the precompiled download and build from source by setting DEVELOPMENTSKIPGETTINGASSET to any non-empty value. See install-artifact-from-github for more details."
     },
     {
-      "id": 28,
+      "id": 31,
       "page": "Problem-different-build-and-prod-environments",
       "title": "Problem different build and prod environments",
       "heading": "Problem different build and prod environments",
@@ -239,7 +263,7 @@
       "text": "node-gyp compiles for the current platform. Copying the result to a different environment can cause ABI mismatches or other problems — for example, different CPU instruction sets between build and production machines. The most common case is Docker: an image built on a developer's Mac may run on a Linux VM in AWS with a different CPU. Make sure your build and execution environments match. Ideally, run npm ci inside the target environment (e.g., during Docker image execution, not during image build). Relevant links: #91 — example of this problem. install-artifact-from-github — controlling precompiled artifact downloads."
     },
     {
-      "id": 29,
+      "id": 32,
       "page": "Problem-installing-in-a-directory-with-a-non-ASCII-name",
       "title": "Problem installing in a directory with a non ASCII name",
       "heading": "Problem installing in a directory with a non ASCII name",
@@ -247,7 +271,7 @@
       "text": "Non-ASCII directory names can cause node-gyp build failures (#60). This is a node-gyp limitation that affects most native Node extensions. Rename the directory to use only ASCII characters."
     },
     {
-      "id": 30,
+      "id": 33,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "What was analyzed",
@@ -255,7 +279,7 @@
       "text": "A code-level assessment of epfl-systemf/re2-lookbehinds, the RE2 fork by EPFL's SYSTEMF lab that implements linear-time non-backtracking lookbehinds (algorithm from the PLDI 2024 paper by Aurèle Barrière, Clément Pit-Claudel et al.). Recorded 2026-05-12. The fork is referenced from node-re2#199; this page captures the research that explains why we are watching but not vendoring."
     },
     {
-      "id": 31,
+      "id": 34,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "What was analyzed",
@@ -263,7 +287,7 @@
       "text": "Commit 00477b05f8 \"feat(lookbehind): match captureless lookbehinds\" — the single feature commit on top of upstream RE2 release 2024-07-02. Diff stats: +267 / −21 across 15 files, of which the meaningful changes touch re2/{parse,compile,prog,nfa,onepass,re2,regexp,simplify,prefilter}.cc. The remaining commits on the branch are cleanup, README, and dev-shell infrastructure. Last push 2024-08-28; the fork has been static since."
     },
     {
-      "id": 32,
+      "id": 35,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "Code-quality assessment",
@@ -271,7 +295,7 @@
       "text": "Reads as a research-quality proof-of-concept, not a contribution-ready patch. lb field added outside the Inst union (re2/prog.h): int32t lb; // opcode == kInstLBCheck or kInstLBWrite uint32t outopcode; union { uint32t out1; uint32t cap; ... }; The original Inst struct is packed (12-16 bytes); lb could go in the union without aliasing — the Init functions only set lb and outopcode, never the union members. Putting it outside bloats every Inst by 4 bytes. Direct cache-footprint cost on every RE2 program, not just lookbehind-bearing ones. Commented-out anchor cases with a candid TODO (re2/compile.cc): // case kRegexpPLB: // @eg TODO: understand what this does, but not necessary for working // case kRegexpNLB: IsAnchorStart / IsAnchorEnd are RE2's anchor-detection optimizations that determine whether the DotStar prefix can be skipped. Skipping these cases without analysis is the kind of thing Russ Cox will push back on. Dormant copy-paste bug in setout1 (re2/prog.h): void setout1(int out) { out1 = (out<<5) | (last()<<4) | opcode(); } out1 holds a plain instruction id, not a bit-packed outopcode encoding. Function appears unused but is a clear signal the patch did not go through careful review. lbaddstart uses O(n) insertion with the right code commented out: void lbaddstart(int pos) { lbstarts.insert(lbstarts.begin(), pos); // lbstarts.pushback(pos); } No documented reason for prepending. Doesn't matter at typical sizes; reads as leftover experimentation. Minimal test surface — 11 ad-hoc assertions in re2/testing/re2test.cc. RE2's normal bar is property-based testing via RE2::Random, exhaustive enumeration in testing/exhaustive.cc, and fuzzer integration. None of these is updated. Bit-layout shift in outopcode to accommodate 4-bit opcodes: the out field drops from 28 to 27 bits, halving max program size from 268M to 134M instructions. Not a practical limit but symptomatic of an invasive change — lb in the union would have avoided the layout disruption. The algorithm itself is sound (peer-reviewed PLDI'24). The implementation needs a polish pass."
     },
     {
-      "id": 33,
+      "id": 36,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "Performance impact",
@@ -279,7 +303,7 @@
       "text": "Split by whether the pattern uses lookbehinds."
     },
     {
-      "id": 34,
+      "id": 37,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "Patterns without lookbehinds — minor regression",
@@ -287,7 +311,7 @@
       "text": "DFA path: unchanged. prog->haslookbehind() defaults to false; only set on kInstLBCheck. BitState, OnePass, prefix-accel: all preserved on the existing fast paths. NFA inner switch dispatch: two new case labels in a jump table — zero cost. New per-byte thread-spawning loop in Search: gated on prog->lbstarts.size() > 0; iterates zero times when empty. Inst-struct bloat (#1 above) does apply — every RE2 program pays 25% more memory per Inst. Single-digit percent regression expected on cache-bound benchmarks across the board."
     },
     {
-      "id": 35,
+      "id": 38,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "Patterns with lookbehinds — substantial cost",
@@ -295,7 +319,7 @@
       "text": "Three sources stack: Prefix-accel disabled (re2/nfa.cc): if (!prog->haslookbehind() && !anchored && runq->size() == 0 && ...) p = ... PrefixAccel(...); RE2's biggest single optimization for unanchored search (memchr/SIMD skip-ahead). Losing it can mean 5-10× slowdown vs. the same pattern without lookbehinds. DFA / BitState / OnePass all disabled when haslookbehind is true (re2/re2.cc). Falls through to general NFA — the slowest engine. Per-byte thread-spawning loop (re2/nfa.cc): for every input byte and every lookbehind in the pattern, allocate a Thread + CopyCapture + AddToThreadq + Decref. CPU and allocator churn proportional to inputlength × numlookbehinds. This is the cost of \"lookbehinds can start matching at any byte position.\" The blog post mentions these tradeoffs qualitatively; the magnitude is not measured there."
     },
     {
-      "id": 36,
+      "id": 39,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "Why it has not been accepted",
@@ -303,7 +327,7 @@
       "text": "Two independent reasons. No PR was ever opened to google/re2. The fork is a \"we did this, take it if you want\" gesture: paper + blog post + mailing-list note. RE2's review process requires a champion who'll iterate through Russ Cox's review until landing. Nobody is playing that role: EPFL has redirected to rust-lang/regex via PR #1266 (opened 2025-05-15, still in review as of 2025-11-10). Erik Giorgis (the implementing author) was a student whose research project shipped. A different author (furkankoykiran) opened google/re2#585 on 2025-11-26 with a separate bounded lookaround POC (lookbehind + lookahead, 255-char bound) — different design entirely, also unowned by maintainers. If a PR were opened today, it would need significant rework: fix the Inst-struct bloat, address the anchor-detection TODOs, add proper test/fuzzer coverage, write benchmarks proving the cost story, justify or revert the bit-layout change. Weeks of work by someone who knows RE2's internals."
     },
     {
-      "id": 37,
+      "id": 40,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "Future in RE2",
@@ -311,7 +335,7 @@
       "text": "The algorithm: probably yes, eventually. The PLDI'24 result is solid and the design space is well-understood. But it will likely arrive via someone other than this fork — Russ Cox re-implementing from the paper, or a different external contributor doing the polish work. No movement expected in 2026. This fork specifically: probably no. It has fulfilled its research purpose. EPFL's continued effort is on rust-lang/regex."
     },
     {
-      "id": 38,
+      "id": 41,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "Implications for node-re2 — the invariant break",
@@ -319,7 +343,7 @@
       "text": "Stock RE2 maintains an invariant valuable to node-re2: if a regex parses, it executes safely (no ReDoS) with correct capture semantics. Patterns with backreferences, lookahead, or lookbehind throw SyntaxError at parse time, which we surface to callers. The fork's parser (re2/parse.cc) accepts any (? 4 && t[1] == '?' && t[2] == '<' && (t[3] == '=' || t[3] == '!')) { if (t[3] == '=') ps.DoPosLookBehind(); else ps.DoNegLookBehind(); ... There is no parse-time check for capture groups inside the lookbehind. The \"captureless\" restriction is a property of the algorithm (lookbehind sub-automaton tracks position only, not capture state), not a property of the parser. Accepted/rejected matrix under the fork: Construct Stock RE2 Fork --- --- --- (?=...) lookahead rejected (SyntaxError) rejected (SyntaxError) (?!...) negative lookahead rejected (SyntaxError) rejected (SyntaxError) \\1 backreference rejected (SyntaxError) rejected (SyntaxError) (?<=foo)bar captureless lookbehind rejected (SyntaxError) accepted, correct (?<=(foo))bar captureful lookbehind rejected (SyntaxError) accepted, silently incorrect captures The captureful case is the one that breaks our invariant. (foo) inside the lookbehind allocates a normal capture slot via the regular ncap counter, and the lookbehind-spawning Search loop runs threads through that capture machinery — but threads spawn at every byte position, so capture slot 1 gets stomped on by lookbehind-side writes that the main pattern then reads. There is no runtime error; the pattern parses, compiles, runs, returns wrong captures. Were RE2 to absorb this fork as-is, node-re2 would need a parse-time pre-check that walks the regex AST and rejects any capture inside any lookbehind — restoring our \"parses ⇒ safe\" invariant at the cost of new surface area to maintain. Tractable, but a real reason to wait for a more polished upstream landing rather than vendor early."
     },
     {
-      "id": 39,
+      "id": 42,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "References",
@@ -327,7 +351,7 @@
       "text": "PLDI 2024 paper — Linear Matching of JavaScript Regular Expressions SYSTEMF blog — Adding linear-time lookbehinds to RE2 (2024-08-23) Feature commit 00477b05f8 SYSTEMF blog — Adding lookbehinds to rust-lang/regex (2025-07-15) rust-lang/regex#1266 — open since 2025-05-15 google/re2#156 — original 2017 lookaround request, rejected google/re2#585 — 2025-11 bounded-lookaround POC (different design) node-re2#199 — the issue this research informs"
     },
     {
-      "id": 40,
+      "id": 43,
       "page": "RE2-lookbehinds-fork-assessment",
       "title": "What was analyzed",
       "heading": "See also",
@@ -335,7 +359,7 @@
       "text": "V8 non-backtracking RegExp engine — related research on the upstream linear-regex landscape"
     },
     {
-      "id": 41,
+      "id": 44,
       "page": "Related-projects",
       "title": "Benchmarks",
       "heading": "Benchmarks",
@@ -343,7 +367,7 @@
       "text": "https://github.com/vt-iwamoto/node-re2-benchmark"
     },
     {
-      "id": 42,
+      "id": 45,
       "page": "Release-history",
       "title": "Release history",
       "heading": "Release history",
@@ -351,7 +375,31 @@
       "text": "The recent history is in the project's README. This is the most complete history: Version Notes --------- ------- 1.27.0 Binary input beyond Buffer (#233): every method that took a Buffer now also accepts any TypedArray (for example, Uint8Array), DataView, ArrayBuffer, and SharedArrayBuffer, read as raw UTF-8 bytes at the view's offset and length. Patterns, flags, replace() replacement values, and RE2.Set patterns accept them too. Results are still Buffer objects, which are Uint8Array instances. The TypeScript definitions carry the wider input type. Constructor crash fix (reported and fixed by theosotr, #285, #286): new RE2(x), where x was a non-RE2 native object such as an RE2.Set or a MessagePort, crashed the process; it now throws a TypeError, like any other unsupported argument. matchAll() converts its argument to a string, as String.prototype.matchAll() does, and an empty match advances past a whole code point, so it never splits a surrogate pair. Internal: Abseil 20260817.0, nan 2.29.0, install-artifact-from-github 1.8.1, node-gyp 13.0.2, a dead UTF-16 length helper removed, and a dependency refresh. 1.26.1 Security fix GHSA-j4r3-hg7j-8chg (reported by Ovo, #272): out-of-bounds read on truncated UTF-8 in Buffer input. The native helper that measures a character's byte length derived it from the lead byte alone, with no bound on the remaining input. Buffer arguments reach the native layer verbatim — only strings are re-encoded into well-formed UTF-8 — so a Buffer ending in a truncated multi-byte lead promised continuation bytes that were not there, and the result builders read up to 3 bytes past the end. In replace() and split() those bytes were copied into the returned Buffer, disclosing adjacent heap memory to JavaScript; the same over-read occurred while translating or escaping a Buffer pattern, and in the replacement argument of replace(). Every read site now clamps the character size to the bytes that actually remain, so a truncated tail round-trips as the bytes it really holds. Affects Buffer input only — string input was never at risk, since re-encoding guarantees every multi-byte sequence is complete. Internal: dependency refresh (TypeScript 7, nan 2.28.0), and a benchmark covering the clamped paths. 1.26.0 Verified prebuilt downloads. The install script now checks every binary downloaded from GitHub against SHA-256 hashes pinned in the npm package (the artifactHashes field in package.json, stamped at publish time by install-artifact-from-github 1.7.0's hash-github-cache). Because the hashes ship in the immutable npm tarball, a release asset swapped after publish no longer matches — the download is rejected and the addon builds from source instead. Custom mirrors (RE2DOWNLOADMIRROR) serve the deployer's own builds and are intentionally not checked. Smaller Linux prebuilts. Linux .node binaries are stripped of debug sections before compression; the compressed download shrinks 13× (e.g. linux-x64: 6.1 MB → 0.5 MB). macOS and Windows binaries were already lean. New RE2DOWNLOADFORCEBUILD environment variable: set to a non-empty value to skip the prebuilt download entirely and always build from source. Internal: CI checks out only the vendor submodules, so an unpushed wiki pointer can no longer break builds; fleet-standards housekeeping. 1.25.2 Two denial-of-service security fixes (reported by ataberk-xyz). GHSA-6hxr-mr5r-9836: a global String.prototype.match whose pattern can match the empty string (a, b?, (?:), …) advanced the cursor by the match length, so a zero-width match never moved it — the native loop collected the same empty match forever, growing memory without bound and blocking the event loop. Zero-width matches now advance one code point, mirroring split and the built-in engine ('xxxx'.match(/a/g) returns five empty strings). GHSA-ff84-5f28-78qj: lastIndex was validated against the subject's UTF-8 byte length but walked as a UTF-16 code-unit count, so on a non-ASCII subject an out-of-range lastIndex passed validation and read past the buffer — crashing the process (SIGSEGV) or copying a few adjacent heap bytes into the result. lastIndex is now validated against the true UTF-16 length, and the buffer walk is bounded by the buffer size. 1.25.1 Security fix GHSA-8hcv-x26h-mcgp (reported by ataberk-xyz): a global replace() using an output-amplifying replacement template ($' or $ ) on very large input could exceed V8's maximum string length and abort the whole process from native code. It now throws a catchable RangeError, matching the built-in engine. 1.25.0 Added all Unicode 17.0.0 property classes including binary properties and ScriptExtensions (#226). New maxMem option for RE2.Set to compile larger pattern sets that exceed the default 8 MiB DFA budget. Faster matching on pure-ASCII inputs via an offset fast path (26× on deep matches). Narrowed supported Node.js to ^22.22.2 \\ \\ ^24.15.0 \\ \\ >=26.0.0 (drops Node 25.x and older patch ranges), mirroring node-gyp 13 which fixes a Node 26 build on Windows. Updated node-gyp to 13, Abseil to 20260526.0, and all dev dependencies. Documented npm 12's install-script approval requirement. Restructured LICENSE (#258). 1.24.1 Updated nan to 2.27.0 and migrated the remaining V8 14.6 APIs (String::Utf8Length / WriteUtf8 → V2, Context::GetIsolate() → Isolate::GetCurrent()) to add Node 26 to the supported runtime matrix. 1.24.0 Fixed multi-threaded crash in worker threads (#235). Added named import: import {RE2} from 're2'. Added CJS test. Updated docs and dependencies. 1.23.3 Updated Abseil and dev dependencies. 1.23.2 Updated dev dependencies. 1.23.1 Updated Abseil and dev dependencies. 1.23.0 Updated all dependencies, upgraded tooling. New feature: RE2.Set (thx, Wes). 1.22.3 Technical release: upgraded QEMU emulations to native ARM runners to speed up the build process. 1.22.2 Updated all dependencies and the list of pre-compiled targets: Node 20, 22, 24, 25 (thx, Jiayu Liu). 1.22.1 Added support for translation of scripts as Unicode classes. 1.22.0 Added support for translation of Unicode classes (thx, John Livingston). Added attestations. 1.21.5 Updated all dependencies and the list of pre-compiled targets. Fixed minor bugs. C++ style fix (thx, Benjamin Brienen). Added Windows 11 ARM build runner (thx, Kagami Sascha Rosylight). 1.21.4 Fixed a regression reported by caroline-matsec, thx! Added pre-compilation targets for Alpine Linux on ARM. Updated deps. 1.21.3 Fixed an empty string regression reported by Rhys Arkins, thx! Updated deps. 1.21.2 Fixed another memory regression reported by matthewvalentine, thx! Updated deps. Added more tests and benchmarks. 1.21.1 Fixed a memory regression reported by matthewvalentine, thx! Updated deps. 1.21.0 Fixed the performance problem reported by matthewvalentine (thx!). The change improves performance for multiple use cases. 1.20.12 Updated deps. Maintenance chores. Fixes for buffer-related bugs: exec() index (reported by matthewvalentine, thx) and match() index. 1.20.11 Updated deps. Added support for Node 22 (thx, Elton Leong). 1.20.10 Updated deps. Removed files the pack used for development (thx, Haruaki OTAKE). Added arm64 Linux prebilds (thx, Christopher M). Fixed non-npm corepack problem (thx, Steven). 1.20.9 Updated deps. Added more absail-cpp files that manifested itself on NixOS. Thx, Laura Hausmann. 1.20.8 Updated deps: install-artifact-from-github. A default HTTPS agent is used for fetching precompiled artifacts avoiding unnecessary long wait times. 1.20.7 Added more absail-cpp files that manifested itself on ARM Alpine. Thx, Laura Hausmann. 1.20.6 Updated deps, notably node-gyp. 1.20.5 Updated deps, added Node 21 and retired Node 16 as pre-compilation targets. 1.20.4 Updated deps. Fix: the 2nd argument of the constructor overrides flags. Thx, gost-serb. 1.20.3 Fix: subsequent numbers are incorporated into group if they would form a legal group reference. Thx, Oleksii Vasyliev. 1.20.2 Fix: added a missing C++ file, which caused a bug on Alpine Linux. Thx, rbitanga-manticore. 1.20.1 Fix: files included in the npm package to build the C++ code. 1.20.0 Updated RE2. New version uses abseil-cpp and required the adaptation work. Thx, Stefano Rivera. 1.19.2 Bugfix: infinite loop in matchAll() with empty matches. Thx, ziyunfei. 1.19.1 Bugfix: indices for the d flag when lastIndex is non zero. Bugfix: the match result. Thx, teebu. 1.19.0 Added hasIndices AKA the d flag. Thx, teebu. 1.18.3 Fixed bug with non-matched groups. Thx, Dan Setterquist. 1.18.2 Reference to the binary module by its full name. 1.18.1 Support for Node 16, 18, 20 + Darwin arm64 precompiled binaries. 1.18.0 Modified TS bindings, added a type test (thx, Kenichi Kamiya and Jamie Magee). 1.17.8 Updated deps, added Node 19 as a pre-compilation target. 1.17.6 Implemented dotAll. Thx Michael Kriese. 1.17.5 Updated deps, updated test/build targets, implemented matchAll() (thx, ThePendulum and David Sichau). 1.17.4 Updated deps. 1.17.3 Fixed bug with zero-length replacements. 1.17.2 Added support for the enhanced local mirroring by updating install-artifact-from-github. 1.17.1 Fix for lastIndex for U+10000 - U+10FFFF UTF characters. Thx, omg. 1.17.0 Updated GYP, added support for Node 17, updated deps. 1.16.0 Updated the compiler (thx, Sergei Dyshel), updated GYP, removed support for Node 10, added support for Node 16, updated TS bindings (thx, BannerBomb). 1.15.9 Updated deps. 1.15.8 Updated deps. 1.15.7 Updated deps. 1.15.6 Technical release: less dependencies for the build. 1.15.5 Updated deps. Fixed a node2nix-related problem (thx malte-v). 1.15.4 Updated deps. Fixed a yarn-related bug (thx Michael Kriese). 1.15.3 Extracted caching artifacts to separate packages. Added support for RE2DOWNLOADMIRROR environment variable for precompiled artifact download during installation. 1.15.2 Added linux-musl target for precompiled images (thx Uzlopak). 1.15.1 Refreshed dependencies, updated the verification check on installation, general maintenance. 1.15.0 Fix for multiline expressions (thx Frederic Rudman), toString() uses source now, updated deps. 1.14.0 New delivery mechanism for binary artifacts (thx Brandon Kobel for the idea and the research) + minor fix to eliminate warnings on Windows. 1.13.1 Fix for Windows builds. 1.13.0 Got rid of a single static variable to support multithreading. 1.12.1 Updated re2 to the latest version. 1.12.0 Updated the way RE2 objects are constructed. 1.11.0 Updated the way to initialize the extension (thx BannerBomb). 1.10.5 Bugfix for optional groups (thx Josh Yudaken), the latest version of re2. 1.10.4 Technical release: even better TypeScript types (thx Louis Brann). 1.10.3 Technical release: missing reference to TS types (thx Jamie Magee). 1.10.2 Technical release: added TypeScript types (thx Jamie Magee). 1.10.1 Updated re2 to the latest version (thx Jamie Magee), dropped Node 6. 1.10.0 Added back support for Node 6 and Node 8. Now Node 6-12 is supported. 1.9.0 Refreshed dependencies to support Node 12. Only versions 10-12 are supported now (v8 restrictions). For older versions use node-re2@1.8. 1.8.4 Refreshed dependencies, removed unistd.h to compile on Windows. 1.8.3 Refreshed dependencies, removed suppression of some warnings. 1.8.2 Bugfix to support the null prototype for groups. Thx Exter-N. 1.8.1 Bugfix for better source escaping. 1.8.0 Clarified Unicode support, added unicode flag, added named groups — thx Exter-N! Bugfixes — thx Barak Amar. 1.7.0 Implemented sticky and flags + bug fixes + more tests. Thx Exter-N. 1.6.2 Bugfix for a prototype access. Thx Exter-N. 1.6.1 Returned support for node 4 LTS. Thx Kannan Goundan. 1.6.0 Added well-known symbol-based methods of ES6. Refreshed NAN. 1.5.0 Bugfixes, error checks, better docs. Thx Jamie Davis, and omg. 1.4.1 Minor corrections in README. 1.4.0 Use re2 as a git submodule. Thx Ben James. 1.3.3 Refreshed dependencies. 1.3.2 Updated references in README (re2 was moved to github). 1.3.1 Refreshed dependencies, new Travis-CI config. 1.3.0 Upgraded NAN to 1.6.3, now we support node.js 0.10.36, 0.12.0, and io.js 1.3.0. Thx Reid Burke! 1.2.0 Documented getUtfXLength() functions. Added support for \\c and \\u commands. 1.1.1 Minor corrections in README. 1.1.0 Buffer-based API is public. Unicode is fully supported. 1.0.0 Implemented all RegExp methods, and all relevant String` methods. 0.9.0 The initial public release."
     },
     {
-      "id": 43,
+      "id": 46,
+      "page": "Unicode-support",
+      "title": "Unicode support",
+      "heading": "Unicode support",
+      "anchor": "unicode-support",
+      "text": "RE2 always works in Unicode mode. In most cases this is either invisible or preferred. const RE2 = require('re2'); new RE2('\\\\p{Script=Cyrillic}+').exec('abc привет')[0]; // 'привет' new RE2('[^\\\\p{ASCII}]').test('é'); // true"
+    },
+    {
+      "id": 47,
+      "page": "Unicode-support",
+      "title": "Unicode support",
+      "heading": "Unicode warning level",
+      "anchor": "unicode-warning-level",
+      "text": "For applications that need tight control, the static property RE2.unicodeWarningLevel governs what happens when a non-Unicode regular expression is created. If a regular expression lacks the u flag, it is added silently by default: const RE2 = require('re2'); const x = /./; x.flags; // '' const y = new RE2(x); y.flags; // 'u' Values of RE2.unicodeWarningLevel: 'nothing' (default) — silently add u. 'warnOnce' — warn once, then silently add u. Assigning this value resets the one-time flag. 'warn' — warn every time, still add u. 'throw' — throw SyntaxError. Any other value is silently ignored, leaving the previous value unchanged. Warnings and exceptions help audit an application for stray non-Unicode regular expressions. RE2.unicodeWarningLevel is global and shared across threads, so take care in multi-threaded environments."
+    },
+    {
+      "id": 48,
+      "page": "Unicode-support",
+      "title": "Unicode support",
+      "heading": "Unicode classes \\p{...} and \\P{...}",
+      "anchor": "unicode-classes-p-and-p",
+      "text": "node-re2 follows MDN's Unicode character class escape reference — the same set of property escapes that JavaScript's native RegExp accepts with the u flag. Supported categories: GeneralCategory — both short names (for example, \\p{L}, \\p{Lu}) and long names (for example, \\p{Letter}, \\p{UppercaseLetter}). The gc= and GeneralCategory= prefixes also work: \\p{gc=Letter}, \\p{GeneralCategory=Letter}. Script — for example, \\p{Script=Latin}, \\p{sc=Cyrillic}. ISO 15924 four-letter codes are accepted as well: \\p{sc=Latn}. ScriptExtensions — for example, \\p{ScriptExtensions=Hani}, \\p{scx=Latn}. Matches characters whose ScriptExtensions list includes the named script (a superset of Script=). Binary properties — the full ECMAScript set of binary properties, including: Alphabetic, ASCII, ASCIIHexDigit, HexDigit, WhiteSpace, Math, Dash, Diacritic, QuotationMark, BidiMirrored, BidiControl, DefaultIgnorableCodePoint Lowercase, Uppercase, Cased, CaseIgnorable, ChangesWhenLowercased, ChangesWhenUppercased, ChangesWhenCasefolded, ChangesWhenCasemapped, ChangesWhenTitlecased, ChangesWhenNFKCCasefolded IDStart, IDContinue, XIDStart, XIDContinue, PatternSyntax, PatternWhiteSpace Emoji, EmojiPresentation, EmojiModifier, EmojiModifierBase, EmojiComponent, ExtendedPictographic, RegionalIndicator GraphemeBase, GraphemeExtend, Extender, VariationSelector, JoinControl, LogicalOrderException, SentenceTerminal, TerminalPunctuation, SoftDotted, Radical, UnifiedIdeograph, Ideographic, IDSBinaryOperator, IDSTrinaryOperator, NoncharacterCodePoint, Deprecated, Any, Assigned Short aliases listed in PropertyAliases.txt are accepted alongside the canonical names: \\p{Alpha} ≡ \\p{Alphabetic}, \\p{Hex} ≡ \\p{HexDigit}, \\p{Lower} ≡ \\p{Lowercase}, and so on. The negated form \\P{...} and use inside character classes ([\\p{L}\\p{Emoji}], [^\\p{ASCII}]) work for every category. Not supported: Properties of Strings (\\p{BasicEmoji}, \\p{RGIEmoji}, and so on). These match multi-codepoint sequences and require the v flag, which RE2 does not model. Tables are baked in at build time from Unicode 17.0. To target a newer Unicode version, bump @unicode/unicode-XX.X.X in devDependencies and run node scripts/gen-unicode-properties.mjs."
+    },
+    {
+      "id": 49,
       "page": "Using-with-pnpm",
       "title": "Using with pnpm",
       "heading": "Using with pnpm",
@@ -359,7 +407,7 @@
       "text": "When running with pnpm it is normal to get a warning like this: dependencies: re2 1.21.5 ╭ Warning ───────────────────────────────────────────────────────────────────────────────────╮ │ │ │ Ignored build scripts: re2. │ │ Run \"pnpm approve-builds\" to pick which dependencies should be allowed to run scripts. │ │ │ ╰────────────────────────────────────────────────────────────────────────────────────────────╯ Just run the suggested command pnpm approve-builds, select re2 and confirm that you want to build it: $ pnpm approve-builds ✔ Choose which packages to build (Press to select, to toggle all, to invert selection) · re2 ✔ The next packages will now be built: re2. Do you approve? (y/N) · true nodemodules/.pnpm/re2@1.21.5/nodemodules/re2: Running install script, done in 6.4s"
     },
     {
-      "id": 44,
+      "id": 50,
       "page": "Using-with-yarn",
       "title": "Using with yarn",
       "heading": "Using with yarn",
@@ -367,7 +415,7 @@
       "text": "With older versions of yarn, the prebuilt binary may not be downloaded, forcing a local build. Make sure you use a recent version: $ yarn -v 4.9.1 If your version is 1.x (e.g., 1.22.22), switch to berry: $ yarn set version berry ➤ YN0000: Downloading https://repo.yarnpkg.com/4.9.1/packages/yarnpkg-cli/bin/yarn.js ➤ YN0000: Saving the new release in .yarn/releases/yarn-4.9.1.cjs ➤ YN0000: Done in 0s 89ms"
     },
     {
-      "id": 45,
+      "id": 51,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "What Fast API is",
@@ -375,7 +423,7 @@
       "text": "A code-level assessment of V8's Fast API (v8-fast-api-calls.h) as a potential optimization vector for node-re2. Recorded 2026-05-12. Conclusion: not a fit today for any node-re2 use case, for reasons that compound across availability, type support, and stability stance. The boundary-shift performance intent is real and pursued via N-API levers instead — see discussions/#218 and the project queue."
     },
     {
-      "id": 46,
+      "id": 52,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "What Fast API is",
@@ -383,7 +431,7 @@
       "text": "V8 provides a mechanism by which TurboFan / Maglev can compile JS call sites that invoke registered C++ functions into direct machine-code calls, bypassing the normal v8::FunctionCallback overhead. The introduction blog post (yagiz.co, January 2023) framed it as removing \"the high overhead of traditional embedder functions\" — measured in tens of nanoseconds per call. The mechanism: a C++ function registered with a Fast-API signature can be invoked from JIT-compiled JS code without entering V8's runtime. Inputs are passed in C types (int32t, double, v8::FastOneByteString&, etc.); the runtime synthesises a slow-path fallback of the same function for cases where the fast path cannot be taken. The relevant V8 header is v8-fast-api-calls.h; Node's own internal contributing doc is adding-v8-fast-api.md."
     },
     {
-      "id": 47,
+      "id": 53,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "Supported types",
@@ -391,7 +439,7 @@
       "text": "Per the Node internal-bindings documentation and the v8-dev April 2025 thread: Arguments: Primitives: bool, int32t, uint32t, int64t, uint64t, float, double v8::Local — any JS value, but typically loses the fast-path benefit because the C++ has to inspect/unwrap v8::FastOneByteString& — the only fast string type. Verbatim from the Node doc: \"only allows sequential one-byte strings, which is often not useful\" External pointers (opaque) Returns: integers, floats, void, pointer-as-External. No Local returns. Andreas Haas (V8) explained in the v8-dev thread that a Local lives in a HandleScope that closes when the function returns, and forcing the scope open would defeat the speed purpose. No roadmap to add object/string returns. TypedArray: support has been deprecated due to bugs. Workaround per the v8-dev thread: use External pointers for FFI instead. The path \"pass a TypedArray of UTF-8 bytes, return a TypedArray of result bytes\" — the natural shape for RE2 work — does not exist as a fast call today."
     },
     {
-      "id": 48,
+      "id": 54,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "Addon-facing availability — closed door",
@@ -399,7 +447,7 @@
       "text": "Fast API is implemented in V8 and used internally by Node.js core. It is not exposed to external addons through any officially supported path: Node-API does not expose Fast API. No napi symbols for registering fast calls; no v8-fast-api-calls.h consumption from nodeapi.h. v8-fast-api-calls.h is not shipped in the addon headers directory. nodejs/node#55725 (\"Missing v8-fast-api-calls.h header & FastApiTypedArray symbols\", opened Nov 2024) was closed as not-planned with no maintainer commitment to ship the header to addons. nan technically exposes raw V8 headers but does not wrap Fast API; using it requires writing direct V8 code and patching Node to ship the missing header. Net: Fast API is a Node-core-internal-bindings feature today. Both addon APIs we'd consider (nan, Node-API) sit outside it."
     },
     {
-      "id": 49,
+      "id": 55,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "Activity and trajectory",
@@ -407,7 +455,7 @@
       "text": "Signal State --- --- V8 team stance (Andreas Haas, v8-dev April 2025) \"still considered unstable\", \"APIs are out-dated and would benefit from cleanup\" Node-side champion ronag — Fast-API commits last on 2024-09-05 (\"buffer: re-enable Fast API for Buffer.write after fixing UTF8 handling\"); no Fast-API commits since Node-side champion Yagiz Nizipli still active in 2025, but his April 2025 v8-dev post is essentially \"is this stable yet?\" Addon-facing header export (nodejs/node#55725) closed not-planned, Nov 2024 TypedArray fast support deprecated New addon-facing API none announced Net read: stagnant for the addon use case. Node core continues to opportunistically wire Fast API into hot paths (Buffer write, indexOf, etc.); the addon-facing surface has moved backwards (TypedArray deprecated) and forwards (V8 12.6 lifted some HandleScope / exception constraints) at roughly the same rate. No commitment to public-API stability."
     },
     {
-      "id": 50,
+      "id": 56,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "Why it does not fit node-re2",
@@ -415,7 +463,7 @@
       "text": "Four compounding blockers. API path missing. Neither nan nor N-API exposes Fast API. The header is not shipped to addons. #55725 closed not-planned. Using Fast API would require patching Node or shipping a forked binding system — outside scope. Strings don't match. node-re2 inputs are arbitrary Unicode. JS strings are V8-internal Latin-1 (one-byte) or UTF-16 (two-byte); RE2 wants UTF-8. The only fast-path string type, FastOneByteString, accepts only sequential Latin-1 — and even then does not help with the UTF-8 conversion that dominates per-call cost for non-ASCII data. Buffer-as-input path closed. The natural shape for RE2 input is \"pointer + length to bytes\" — TypedArray or Buffer. TypedArray fast support is deprecated; the only remaining path is External pointers, which requires pre-registering every input buffer as an External — defeats the purpose for ad-hoc inputs. Return types don't match. node-re2 methods return strings, arrays of strings, or RegExp-match-style objects — none are returnable through Fast API. A test()-style bool return is the only method that fits; the rest fall back to the slow path. test() is already near-trivial per-call overhead (see bench/set-match.mjs) — small absolute savings."
     },
     {
-      "id": 51,
+      "id": 57,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "What we use instead",
@@ -423,7 +471,7 @@
       "text": "N-API exposes a different set of levers that achieve the same boundary-shift intent without depending on Fast API. Tracked in the project queue under \"Zero-copy JS↔C++ boundary at N-API rewrite time\": napicreateexternalbuffer / napicreateexternalstring{latin1,utf16} — result strings/buffers that point into RE2-owned memory; no per-match allocation/copy. V8 strings created this way pin caller-owned memory until GC drops the reference. napigettypedarrayinfo / napigetbufferinfo — zero-copy access to input bytes when the caller passes a Buffer/TypedArray. Persistent property references — amortise V8 lookup costs across calls. Extending the existing same-string conversion cache — currently amortises UTF-16→UTF-8 within a call; backing match results with external strings would amortise across calls on the same source."
     },
     {
-      "id": 52,
+      "id": 58,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "References",
@@ -431,7 +479,7 @@
       "text": "V8 Fast API header v8-fast-api-calls.h Node internal-binding doc — adding-v8-fast-api.md Using V8 Fast API in Node.js core — yagiz.co (2023-01-13) v8-dev — Questions about the state of v8 fast API (April 2025) nodejs/node#55725 — \"Missing v8-fast-api-calls.h header & FastApiTypedArray symbols\" (closed not-planned) node-re2 discussions/#218 — the original optimization-opportunities thread that motivated this research"
     },
     {
-      "id": 53,
+      "id": 59,
       "page": "V8-Fast-API-assessment",
       "title": "What Fast API is",
       "heading": "See also",
@@ -439,7 +487,7 @@
       "text": "V8 non-backtracking RegExp engine — related research on V8 internals relevant to node-re2's positioning RE2 lookbehinds fork assessment — related research on an RE2 fork Notes on building alternatives — broader thinking on the N-API rewrite and toolchain alternatives"
     },
     {
-      "id": 54,
+      "id": 60,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "What it is",
@@ -447,7 +495,7 @@
       "text": "A V8-internal experimental regex engine ships in every Node.js since Node 16, alongside the default Irregexp engine. It uses the same algorithmic approach as RE2 — automaton-walking, no backtracking, linear time in the input — and adopting it natively across runtimes would in principle obsolete node-re2. As of May 2026 it has not advanced toward that, and two architectural observations — a missing JIT and a likely intent to route engines transparently rather than expose a flag — explain why the gap is structural rather than just current."
     },
     {
-      "id": 55,
+      "id": 61,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "What it is",
@@ -455,7 +503,7 @@
       "text": "Shipped with V8 8.8 (January 2021) and described in An additional non-backtracking RegExp engine. A breadth-first NFA walker that runs alongside Irregexp. Same theoretical underpinning as RE2 (Thompson NFA → automaton, no backtracking, linear in the size of the input). On a pathological pattern like /(a)b/ against aaaa… it terminates in linear time; Irregexp blows up exponentially."
     },
     {
-      "id": 56,
+      "id": 62,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Architecture: interpreted bytecode, not JIT",
@@ -463,7 +511,7 @@
       "text": "V8's experimental engine source lives in src/regexp/experimental/ and contains exactly three concerns: experimental-compiler.{cc,h} pattern → bytecode experimental-bytecode.{cc,h} bytecode definitions experimental-interpreter.{cc,h} bytecode → execution No codegen, no assembler, no JIT. Contrast Irregexp, which has both an interpreter and a JIT — V8 already owns all the regex-JIT infrastructure (tier-up architecture) and just hasn't pointed it at the experimental engine. Adding a JIT is doable but unowned for five years. This is the root cause of the benchmark numbers below. The experimental engine is a single-tier NFA bytecode interpreter; RE2 is a tiered engine (BitState → NFA → OnePass → lazy-DFA) where the DFA path is a state-table-lookup-per-byte tight loop. Both are \"interpreted\", but RE2 is \"interpreter with algorithm-tier selection and a tuned inner loop\" while V8 experimental is \"single-strategy bytecode interpreter\". That's the 14× gap on the pathological bench."
     },
     {
-      "id": 57,
+      "id": 63,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Why no l standardisation: the transparent-routing hypothesis",
@@ -471,7 +519,7 @@
       "text": "There is no TC39 proposal to standardise the l flag and we suspect there won't be. The V8 flag surface argues for transparent engine routing as the intended end-state — engine selection should be invisible to user code: --default-to-experimental-regexp-engine — static routing: use experimental wherever the pattern allows. --enable-experimental-regexp-engine-on-excessive-backtracks paired with --regexp-backtracks-before-fallback=50000 — dynamic routing: Irregexp first, swap engines after N backtracks. Both are user-invisible. Standardising /foo/l would commit V8 (and ECMAScript) to engine choice as a permanent language feature, which is a worse design if you believe you can route correctly under the hood. The l flag reads like internal scaffolding for testing the engine on specific patterns, not the intended user-facing surface — consistent with the absence of any proposal track. The closest TC39 work in this space targets different mechanisms entirely: tc39/proposal-regexp-atomic-operators — atomic groups (?>...), Stage 1. A backtracking-mitigation lever inside Irregexp, not a separate engine. rbuckton/proposal-regexp-features — informal umbrella for future RegExp work; no linear-engine proposal under it. Neither addresses linear-time execution as a contract."
     },
     {
-      "id": 58,
+      "id": 64,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Status as of May 2026",
@@ -479,7 +527,7 @@
       "text": "Five years on, still experimental in V8 8.8's original sense — opt-in, off by default, undocumented in Node. The full flag surface from node --v8-options: --enable-experimental-regexp-engine # recognise the non-standard /l flag --default-to-experimental-regexp-engine # run all regexps on it where possible --experimental-regexp-engine-capture-group-opt # added since 2021, optional capture-group support --enable-experimental-regexp-engine-on-excessive-backtracks --regexp-backtracks-before-fallback=50000 # threshold for the fallback mode All default to off. The two flags added since the 2021 blog post (default-to-..., capture-group-opt) show V8 is still maintaining the engine, but there is no public roadmap toward making it default, no Node-side announcement, and no follow-up blog post. Two practical wrinkles: Not allowed in NODEOPTIONS — the flag must be passed directly to node. Node treats it as an unsupported V8 flag (see nodejs/node #55400). REPL-incompatible literal form — acorn, which Node uses to preprocess top-level await, does not recognise /foo/l syntax. The constructor form new RegExp(pat, 'l') works fine."
     },
     {
-      "id": 59,
+      "id": 65,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Functional comparison",
@@ -487,7 +535,7 @@
       "text": "Feature Irregexp (V8 default) V8 experimental /l node-re2 (RE2) --- --- --- --- Linear-time guarantee no yes yes Backreferences yes no no Lookahead / lookbehind yes no no Capture groups yes partial (capture-group-opt) yes Unicode (u) flag yes no yes (always implicit) Case-insensitive (i) yes no yes Large counted repetition /a{200,500}/ yes no yes Buffer / binary input no no yes Multi-pattern Set API no no yes (RE2.Set) Cross-runtime standardised yes no — flag-gated, V8-only yes — wherever native addons run Both linear engines (V8 /l and RE2) form a strict subset of standard RegExp semantics — that is the price of dropping backreferences and lookaround. Where V8 /l works, RE2 works and does more."
     },
     {
-      "id": 60,
+      "id": 66,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Benchmark",
@@ -495,7 +543,7 @@
       "text": "bench/bad-pattern.mjs and bench/set-match.mjs in this repo carry comparable runs. The Linear entrant registers itself when --enable-experimental-regexp-engine is enabled and silently drops otherwise."
     },
     {
-      "id": 61,
+      "id": 67,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Pathological backtracking — bench/bad-pattern.mjs",
@@ -503,7 +551,7 @@
       "text": "Pattern ([a-z]+)+$ against aaaaaaaaaa! (10 a's, no match — a textbook ReDoS case): engine median time vs Irregexp --- ---: ---: RegExp (Irregexp, backtracking) 15.73 µs baseline V8 experimental (/l) 1.463 µs 10.8× faster RE2 (node-re2) 101.4 ns 155× faster than Irregexp; 14× faster than V8 /l The 14× RE2-over-experimental gap is the architecture section made concrete: same algorithmic family, but RE2's tuned tiered interpreter beats V8's single-tier bytecode interpreter by an order of magnitude."
     },
     {
-      "id": 62,
+      "id": 68,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Realistic multi-pattern — bench/set-match.mjs",
@@ -511,7 +559,7 @@
       "text": "200 simple patterns tokenN(?:[a-z]+)? × 500 inputs: engine median time vs Irregexp --- ---: ---: RE2.Set 808 µs 5.85× faster RegExp (Irregexp) 4.73 ms baseline RE2 (per-pattern) 127 ms 26.9× slower V8 experimental (/l) 142.3 ms 30.1× slower Three takeaways: RE2.Set is unmatched for multi-pattern dispatch. Neither V8 engine has an analog. A planned RE2::FilteredRE2 binding (see project queue) doubles down on this direction. Per-pattern RE2 loses to Irregexp in JS-loop-calling-FFI-100,000-times shapes. FFI overhead dominates. RE2's value is safety on untrusted patterns, not raw speed on benign ones. V8 experimental is the slowest on benign patterns — slower than per-pattern RE2 across the FFI boundary, 30× slower than Irregexp. The V8 team's own caveat (\"Irregexp is orders of magnitude faster on most common patterns\") still holds, and the missing JIT is why. Run with: node --enable-experimental-regexp-engine $(npx nano-bench --self) bench/bad-pattern.mjs node --enable-experimental-regexp-engine $(npx nano-bench --self) bench/set-match.mjs"
     },
     {
-      "id": 63,
+      "id": 69,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "Why node-re2 still",
@@ -519,7 +567,7 @@
       "text": "We think it is good that V8 implements a non-backtracking engine — it validates the algorithmic approach node-re2 has shipped since 2014. In an ideal world Node, Bun, and Deno would all expose proper non-backtracking regex natively, and this project would become redundant. That outcome is something to root for. The ideal world is not the one we live in, and the architectural observations above explain why it is unlikely to arrive soon: Two compounding moats, both rate-limited by the missing JIT. Even if V8 shipped transparent routing tomorrow, the experimental engine is 30× slower than Irregexp on benign patterns, so any routing policy has to be conservative — V8 cannot risk regressing the common case. node-re2 with its tiered RE2 engine stays meaningfully faster on the pathological case. Both moats erode only when V8 invests in JIT-compiling the experimental engine; until then the gap is structural, not just current. No one owns that work upstream. No standardised user-facing guarantee. Routing-by-heuristic (\"fall back after 50,000 backtracks\") is a mitigation, not a contract. App authors who want a hard linear-time guarantee — typically because they execute patterns from untrusted input — have nowhere to go on stock Node. node-re2 is the only Node-side tool that gives that contract by import. Smaller feature set even where V8 /l works. No Unicode, no case-insensitive matching, no large counted repetition, weaker capture-group support. The intersection of \"patterns V8 /l accepts\" and \"patterns real code writes\" is small. No multi-pattern API. RE2.Set (and the planned RE2::FilteredRE2 binding) have no V8-side equivalent regardless of routing. For Node users with untrusted patterns, node-re2 works today, covers a much wider regex language, and is the only tool of its kind across runtimes. V8's engine is the right algorithmic shape but the wrong shipping state — and the routing-then-JIT-then-stable path has at least one major piece missing with no owner."
     },
     {
-      "id": 64,
+      "id": 70,
       "page": "V8-non-backtracking-RegExp-engine",
       "title": "What it is",
       "heading": "See also",
@@ -527,7 +575,7 @@
       "text": "An additional non-backtracking RegExp engine — V8 blog (2021) Improving V8 regular expressions — tier-up blog Speeding up V8 regular expressions — V8 blog V8 experimental regexp source listing Notes on building alternatives Related projects"
     },
     {
-      "id": 65,
+      "id": 71,
       "page": "Working-on-this-project",
       "title": "Working on this project",
       "heading": "Working on this project",
@@ -535,7 +583,7 @@
       "text": "This project uses git submodules, so the correct way to get it is: git clone --recursive https://github.com/uhop/node-re2.git cd node-re2 For older versions of git: git clone https://github.com/uhop/node-re2.git cd node-re2 git submodule update --init --recursive Make sure you have the necessary node-gyp dependencies for your platform, then run: npm install By default npm install downloads a prebuilt binary matching the version in package.json. To force a local build, either change the version to something like 2.0.0-pre, or create a .development file in the project root (it is gitignored). .gitignore also lists .developmentx and .xdevelopment as convenient rename targets for .development when you want to toggle between local builds and prebuilt downloads."
     },
     {
-      "id": 66,
+      "id": 72,
       "page": "Working-on-this-project",
       "title": "Working on this project",
       "heading": "Build commands",
@@ -543,7 +591,7 @@
       "text": "When working on the C++ source under lib/, these are the day-to-day commands: npm run build — incremental build: compiles only the C++ files that changed since the last build. Use this while iterating on individual lib/.cc files. npm run rebuild — full rebuild: cleans intermediate object files and recompiles everything from source. Use this after pulling new submodule revisions, after editing binding.gyp, or when an incremental build produces unexpected results. npm run clean — removes the build output directory entirely (build/) and re-runs node-gyp configure. Run this whenever you switch between Node versions — the compiled .node artifact is keyed to a specific Node ABI, and build/rebuild will happily reuse cross-contaminated object files from the previous Node version, producing a binary that loads but crashes at runtime. clean is also the right move when the build directory is in a wedged state, or before switching between Release and Debug builds. Debug variants (build:dev, rebuild:dev) compile with --debug and produce build/Debug/re2.node instead of build/Release/re2.node. Single-job variants (build1, rebuild1) drop the -j max parallel-compile flag — useful for getting cleaner error output when a build fails. After a successful build, run the smoke test: npm run verify-build Then the full test suite: npm test"
     },
     {
-      "id": 67,
+      "id": 73,
       "page": "Working-on-this-project",
       "title": "Working on this project",
       "heading": "Updating a vendored dependency",
