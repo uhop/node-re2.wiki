@@ -10,6 +10,10 @@
 - [Using with pnpm](Using-with-pnpm)
 - [Using with yarn](Using-with-yarn)
 
+**Using**
+
+- [Edge cases](Edge-cases)
+
 **Troubleshooting**
 
 - [Problem: ABI mismatch in Electron](Problem-ABI-mismatch-in-Electron)

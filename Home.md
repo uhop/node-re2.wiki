@@ -20,6 +20,10 @@
 - [Using with pnpm](Using-with-pnpm) &mdash; install notes specific to pnpm.
 - [Using with yarn](Using-with-yarn) &mdash; install notes specific to Yarn.
 
+**Using**
+
+- [Edge cases](Edge-cases) &mdash; limits and differences from the built-in `RegExp` that you rarely meet.
+
 **Troubleshooting**
 
 - [Problem: ABI mismatch in Electron](Problem-ABI-mismatch-in-Electron) &mdash; rebuilding the addon against Electron's bundled Node ABI.
