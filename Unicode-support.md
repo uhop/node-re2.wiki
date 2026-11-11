@@ -59,3 +59,36 @@ The negated form `\P{...}` and use inside character classes (`[\p{L}\p{Emoji}]`,
 **Not supported:** _Properties of Strings_ (`\p{Basic_Emoji}`, `\p{RGI_Emoji}`, and so on). These match multi-codepoint sequences and require the `v` flag, which RE2 does not model.
 
 Tables are baked in at build time from Unicode 17.0. To target a newer Unicode version, bump `@unicode/unicode-XX.X.X` in `devDependencies` and run `node scripts/gen-unicode-properties.mjs`.
+
+## Memory cost of Unicode classes
+
+A `\p{...}` or `\P{...}` escape stands for a character class that can hold hundreds of codepoint ranges. Building that class takes memory and time, and the cost repeats for every occurrence of the escape in a pattern.
+
+node-re2 adds to the cost for some properties. RE2 supports General_Category and Script natively, and node-re2 passes those escapes to it unchanged. For binary properties, such as `Alphabetic` and `Emoji`, and for Script_Extensions, node-re2 writes the full list of ranges into the pattern, once for each occurrence. For example, `\p{Assigned}` becomes about 12 KB of pattern text, and `\p{Grapheme_Base}` about 14 KB.
+
+The escapes that RE2 handles natively are costly too, because RE2's parser builds a separate class for every occurrence. RE2's memory budget (`max_mem`, 8 MiB by default, set by the `maxMem` option of `RE2.Set`) applies when RE2 compiles the parsed pattern, so nothing limits the parse itself. The built-in `RegExp` also builds a class for every occurrence.
+
+The following table shows the approximate memory that each occurrence takes while a long pattern is parsed:
+
+| Escape              | Expanded by node-re2 | `RE2`  | `RegExp` |
+| ------------------- | -------------------- | ------ | -------- |
+| `\p{Script=Greek}`  | No                   | 3 KiB  | 1 KiB    |
+| `\p{L}` or `\pL`    | No                   | 32 KiB | 13 KiB   |
+| `\p{Assigned}`      | Yes                  | 60 KiB | 13 KiB   |
+| `\p{Grapheme_Base}` | Yes                  | 75 KiB | 27 KiB   |
+
+The numbers come from Node.js 26.13.0 on Linux x64, with patterns that repeat one escape thousands of times. `RegExp` rejects `\pL`, because JavaScript requires the braces.
+
+A pattern that compiles costs more, because compiling adds its own memory: a pattern of 400 `\pL` escapes takes about 65 MiB to build. With the default budget, a pattern holds a few hundred large classes before RE2 rejects it with `SyntaxError: pattern too large - compile failed`, and the parse spends its memory before that error. A pattern of a few hundred kilobytes can take several gigabytes and run the process out of memory. For example, each of the following lines stops a process limited to 2 GiB of address space:
+
+```js
+new RE2('\\pL'.repeat(100000), 'u'); // a 300 KB pattern
+new RegExp('\\p{L}'.repeat(400000), 'u'); // a 2 MB pattern
+```
+
+To keep the cost down:
+
+- Use the narrowest class that fits your data. The cost grows with the number of ranges in the class.
+- Repeat a class with `+` or `*`. A counted repeat costs as much as writing the class out: `\pL{400}` takes as much memory to build as 400 copies of `\pL`.
+- Build a pattern once and reuse the `RE2` object.
+- If you build patterns from untrusted input, limit their length and the number of their `\p` and `\P` escapes before you pass them to `RE2` or `RegExp`. Neither engine limits the memory that a pattern takes to parse.
