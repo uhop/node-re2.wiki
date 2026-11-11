@@ -100,7 +100,7 @@ The 14× RE2-over-experimental gap is the architecture section made concrete: sa
 Three takeaways:
 
 1. **RE2.Set is unmatched for multi-pattern dispatch.** Neither V8 engine has an analog. A planned `RE2::FilteredRE2` binding (see project queue) doubles down on this direction.
-2. **Per-pattern RE2 loses to Irregexp** in JS-loop-calling-FFI-100,000-times shapes. FFI overhead dominates. RE2's value is safety on untrusted patterns, not raw speed on benign ones.
+2. **Per-pattern RE2 loses to Irregexp** in JS-loop-calling-FFI-100,000-times shapes. FFI overhead dominates. RE2's value is linear-time matching of untrusted text, not raw speed on benign patterns.
 3. **V8 experimental is the slowest on benign patterns** — slower than per-pattern RE2 across the FFI boundary, 30× slower than Irregexp. The V8 team's own caveat ("Irregexp is orders of magnitude faster on most common patterns") still holds, and the missing JIT is why.
 
 Run with:
@@ -117,11 +117,11 @@ We think it is good that V8 implements a non-backtracking engine — it validate
 The ideal world is not the one we live in, and the architectural observations above explain why it is unlikely to arrive soon:
 
 - **Two compounding moats, both rate-limited by the missing JIT.** Even if V8 shipped transparent routing tomorrow, the experimental engine is 30× slower than Irregexp on benign patterns, so any routing policy has to be conservative — V8 cannot risk regressing the common case. `node-re2` with its tiered RE2 engine stays meaningfully faster on the pathological case. Both moats erode only when V8 invests in JIT-compiling the experimental engine; until then the gap is structural, not just current. No one owns that work upstream.
-- **No standardised user-facing guarantee.** Routing-by-heuristic ("fall back after 50,000 backtracks") is a *mitigation*, not a *contract*. App authors who want a hard linear-time guarantee — typically because they execute patterns from untrusted input — have nowhere to go on stock Node. `node-re2` is the only Node-side tool that gives that contract by `import`.
+- **No standardised user-facing guarantee.** Routing-by-heuristic ("fall back after 50,000 backtracks") is a *mitigation*, not a *contract*. App authors who want a hard linear-time guarantee — typically because they run their patterns against untrusted input — have nowhere to go on stock Node. `node-re2` is the only Node-side tool that gives that contract by `import`.
 - **Smaller feature set even where V8 `/l` works.** No Unicode, no case-insensitive matching, no large counted repetition, weaker capture-group support. The intersection of "patterns V8 `/l` accepts" and "patterns real code writes" is small.
 - **No multi-pattern API.** `RE2.Set` (and the planned `RE2::FilteredRE2` binding) have no V8-side equivalent regardless of routing.
 
-For Node users with untrusted patterns, `node-re2` works today, covers a much wider regex language, and is the only tool of its kind across runtimes. V8's engine is the right algorithmic shape but the wrong shipping state — and the routing-then-JIT-then-stable path has at least one major piece missing with no owner.
+For Node users who match untrusted text, `node-re2` works today, covers a much wider regex language, and is the only tool of its kind across runtimes. V8's engine is the right algorithmic shape but the wrong shipping state — and the routing-then-JIT-then-stable path has at least one major piece missing with no owner.
 
 # See also
 
