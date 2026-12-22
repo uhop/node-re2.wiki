@@ -22,6 +22,7 @@
 
 **Using**
 
+- [Good practices](Good-practices) &mdash; how to keep memory use and running time low, and what to avoid.
 - [Unicode support](Unicode-support) &mdash; the Unicode warning level, the accepted `\p{...}` classes, and their memory cost.
 - [Helpers](Helpers) &mdash; length conversion helpers and the `internalSource` property.
 - [Edge cases](Edge-cases) &mdash; limits and differences from the built-in `RegExp` that you rarely meet.

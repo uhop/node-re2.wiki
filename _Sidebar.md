@@ -12,6 +12,7 @@
 
 **Using**
 
+- [Good practices](Good-practices)
 - [Unicode support](Unicode-support)
 - [Helpers](Helpers)
 - [Edge cases](Edge-cases)
