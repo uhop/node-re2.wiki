@@ -308,7 +308,7 @@
       "title": "npm 12: approving the install script",
       "heading": "npm 12: approving the install script",
       "anchor": "npm-12-approving-the-install-script",
-      "text": "Starting with npm 12 (July 2026), npm runs dependency install scripts only for packages listed in the allowScripts field of the consuming project's package.json — both the precompiled download and the node-gyp fallback are gated, and an unapproved npm install re2 fails with ESTRICTALLOWSCRIPTS. npm 11.16+ still runs the scripts but warns until approved. See How to install in the README for the approval flows and NPM 12 and install scripts for the full story."
+      "text": "Starting with npm 12 (July 2026), npm runs dependency install scripts only for packages listed in the allowScripts field of the consuming project's package.json — without that entry, npm skips both the precompiled download and the node-gyp fallback. npm install re2 still succeeds, with a warning, but loading re2 fails with Cannot find module './build/Release/re2.node'. To fix an installed copy, run npm approve-scripts re2, then npm rebuild re2. npm 11.16 and later 11.x versions run the scripts and print a warning. See How to install in the README for the approval flows and NPM 12 and install scripts for the full story."
     },
     {
       "id": 38,
@@ -748,18 +748,26 @@
       "title": "node-re2",
       "heading": "String methods",
       "anchor": "string-methods",
-      "text": "RE2 provides the standard String regex methods with swapped receiver and argument: re2.match(str) See str.match(regexp) re2.replace(str, newSubStr|function) See str.replace(regexp, newSubStr|function) re2.search(str) See str.search(regexp) re2.split(str[, limit]) See [str.split(regexp[, limit])](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/String/split) These methods are also available as well-known symbol-based methods for transparent use with ES6 string/regex machinery."
+      "text": "RE2 provides the standard String regex methods with swapped receiver and argument: re2.match(str) See str.match(regexp) re2.matchAll(str) See str.matchAll(regexp) re2.replace(str, newSubStr|function) See str.replace(regexp, newSubStr|function) re2.search(str) See str.search(regexp) re2.split(str[, limit]) See [str.split(regexp[, limit])](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/GlobalObjects/String/split) These methods are also available as well-known symbol-based methods for transparent use with ES6 string/regex machinery."
     },
     {
       "id": 93,
       "page": "../blob/master/README.md",
       "title": "node-re2",
-      "heading": "Buffer support",
-      "anchor": "buffer-support",
-      "text": "Most methods accept binary objects instead of strings for direct UTF-8 processing: Buffer, any TypedArray (e.g., Uint8Array), DataView, ArrayBuffer, and SharedArrayBuffer are all read as raw UTF-8 bytes (views at their byte offset and length): re2.exec(buf) re2.test(buf) re2.match(buf) re2.search(buf) re2.split(buf[, limit]) re2.replace(buf, replacer) Patterns, flags, and replace() replacement values can be binary objects too. Differences from string-based versions: All binary input is assumed to be encoded as UTF-8 (ASCII is a proper subset of UTF-8). Results are Buffer objects for any binary input, even in composite objects. Convert with buf.toString(). (Buffer is a Uint8Array subclass, so the results satisfy consumers expecting Uint8Array.) All offsets and lengths are in bytes, not characters (each UTF-8 character occupies 1–4 bytes). This lets you slice buffers directly without costly character-to-byte recalculations. Writing to a SharedArrayBuffer concurrently while it is being matched yields unspecified match results (reads are always kept in bounds). When re2.replace() is used with a replacer function, the replacer receives string arguments and character offsets by default. Set useBuffers to true on the function to receive byte offsets instead: function strReplacer(match, offset, input) { // typeof match == \"string\" return \"<= \" + offset + \" characters|\"; } RE2(\"б\").replace(\"абв\", strReplacer); // \"а<= 1 characters|в\" function bufReplacer(match, offset, input) { // typeof match == \"string\" return \"<= \" + offset + \" bytes|\"; } bufReplacer.useBuffers = true; RE2(\"б\").replace(\"абв\", bufReplacer); // \"а<= 2 bytes|в\" This works for both string and buffer inputs. Buffer input produces buffer output; string input produces string output."
+      "heading": "UTF-8 bytes",
+      "anchor": "utf-8-bytes",
+      "text": "Most methods accept UTF-8 bytes instead of a string, which skips the conversion that a string needs. Pass the bytes in any standard binary object: a TypedArray such as Uint8Array, a DataView, an ArrayBuffer, or a SharedArrayBuffer. A Node.js Buffer is a Uint8Array, so it works too. Views are read at their byte offset and length. The following example searches the bytes of a string: const bytes = new TextEncoder().encode('тест матч тест'); const result = new RE2('матч').exec(bytes); result.index; // 9, in bytes new TextDecoder().decode(result[0]); // 'матч' The following methods accept bytes: re2.exec(bytes) re2.test(bytes) re2.match(bytes) re2.matchAll(bytes) [re2.offsets(bytes[, options])](#offsets) re2.search(bytes) re2.split(bytes[, limit]) re2.replace(bytes, replacer) To visit every match in bytes, call re2.matchAll(bytes). The standard re2Symbol.matchAll converts its argument to a string, as RegExp does, so a Uint8Array becomes a list of numbers, such as \"209,130\". Patterns, flags, and replace() replacement values can be binary objects too. Differences from string-based versions: All binary input is assumed to be encoded as UTF-8 (ASCII is a proper subset of UTF-8). Results are Buffer objects for any binary input, even in composite objects. They work wherever a Uint8Array does. To get a string, use TextDecoder or buf.toString(). All offsets and lengths are in bytes, not characters (each UTF-8 character occupies 1–4 bytes). This lets you slice the bytes directly without costly character-to-byte recalculations. Writing to a SharedArrayBuffer concurrently while it is being matched yields unspecified match results (reads are always kept in bounds). When you pass a replacer function to re2.replace(), it receives the match and groups as strings, and the offset in characters. To receive Buffer objects and a byte offset instead, set useBuffers to true on the function. Either way, the input argument is a string for string input, or the binary object that you passed: function strReplacer(match, offset, input) { // typeof match == \"string\" return \"<= \" + offset + \" characters|\"; } RE2(\"б\").replace(\"абв\", strReplacer); // \"а<= 1 characters|в\" function bufReplacer(match, offset, input) { // match is a Buffer return \"<= \" + offset + \" bytes|\"; } bufReplacer.useBuffers = true; RE2(\"б\").replace(\"абв\", bufReplacer); // \"а<= 2 bytes|в\" This works for both string and binary input. Binary input produces Buffer output; string input produces string output."
     },
     {
       "id": 94,
+      "page": "../blob/master/README.md",
+      "title": "node-re2",
+      "heading": "offsets()",
+      "anchor": "offsets",
+      "text": "To find where the matches are without copying their text, call re2.offsets(input[, options]). On a large text with many matches, it is several times faster than a loop over exec(). const page = Buffer.from(' one two '); const re = new RE2('href=\"(? [^\"])\"', 'g'); const groups = 1, step = 2 (1 + groups); const url = 2 re.groupNames.indexOf('url'); const offsets = re.offsets(page, {groups}); for (let i = 0; i = 0) console.log(page.toString('utf8', start, end)); } // /x // /y The result is an Int32Array of start and end pairs: the pair of a match, then the pairs of its groups, then the next match. The end is exclusive, as in slice(). A group that didn't take part in the match is -1, -1. If nothing matches, the array is empty. Offsets are in characters for a string, and in bytes for UTF-8 bytes. With the g flag, the result has every match from lastIndex on. Otherwise, it has the first match only. options.groups is how many groups to report. The default is 0, the match alone, which is also the fastest. Each match takes 2 (1 + groups) numbers, even if the pattern has fewer groups. options.limit is the largest number of matches to return with the g flag. By default, there is no limit. To process a very large text in parts, set limit and repeat the call until it finds nothing: for (let part; (part = re.offsets(page, {limit: 10000})).length; ) { // process the part } With limit, lastIndex works as in exec(): each call continues after the last match, and a call that finds nothing sets it to 0. To stop early and search again from the start, set lastIndex to 0. Without limit, it is always 0 afterward. re2.groupNames is an array of group names by group number. The item at index 0 stands for the whole match. That item and the items of unnamed groups are empty strings."
+    },
+    {
+      "id": 95,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "RE2.Set",
@@ -767,7 +775,7 @@
       "text": "Use RE2.Set when the same string must be tested against many patterns. It builds a single automaton and frequently beats running individual regular expressions one by one. While test() can be simulated by combining patterns with |, match() returns which patterns matched — something a single regular expression cannot do. new RE2.Set(patterns[, flagsOrOptions][, options]) patterns is any iterable of strings, binary objects (Buffer, TypedArray, DataView, ArrayBuffer, SharedArrayBuffer), RegExp, or RE2 instances; flags (if provided) apply to the whole set. flagsOrOptions can be a string or binary object with standard flags (i, m, s, u, g, y, d). options.anchor can be 'unanchored' (default), 'start', or 'both'. options.maxMem is the DFA memory budget in bytes (positive integer). Default is 8 MiB — raise it to compile sets that would otherwise fail with \"RE2.Set could not be compiled.\". set.test(str) returns true if any pattern matches and false otherwise. set.match(str) returns an array of indexes of matching patterns. This is an array of integer indices of patterns that matched sorted in ascending order. If no patterns matched, an empty array is returned. Read-only properties: set.size (number of patterns), set.flags (RegExp flags as a string), set.anchor (anchor mode as a string) set.source (all patterns joined with | as a string), set.sources (individual pattern sources as an array of strings) set.maxMem (number) — effective DFA memory budget in bytes It is based on RE2::Set. Example: const routes = new RE2.Set([ '^/users/\\\\d+$', '^/posts/\\\\d+$' ], 'i', {anchor: 'start'}); routes.test('/users/7'); // true routes.match('/posts/42'); // [1] routes.sources; // ['^/users/\\\\d+$', '^/posts/\\\\d+$'] routes.toString(); // '/^/users/\\\\d+$|^/posts/\\\\d+$/iu' To run the bundled benchmark (make sure node-re2 is built first): npx nano-bench bench/set-match.mjs"
     },
     {
-      "id": 95,
+      "id": 96,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Other features",
@@ -775,7 +783,7 @@
       "text": "Length helpers and internalSource — convert between UTF-8 and UTF-16 sizes, and inspect the RE2-translated pattern. RE2.unicodeWarningLevel — decide what happens when a non-Unicode regular expression is created."
     },
     {
-      "id": 96,
+      "id": 97,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "How to install",
@@ -783,7 +791,7 @@
       "text": "npm install re2 The project works with other package managers but is not tested with them. See the wiki for notes on yarn and pnpm."
     },
     {
-      "id": 97,
+      "id": 98,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Supported Node.js versions",
@@ -791,15 +799,15 @@
       "text": "re2 supports every non-EOL Node.js release — current and active LTS lines. As a native (nan) addon it runs on Node.js only, not Bun or Deno. The authoritative supported range is the engines field in package.json; it also pins the minimum patch releases the build toolchain (node-gyp 13) requires. Check engines for the exact floor rather than a version repeated here."
     },
     {
-      "id": 98,
+      "id": 99,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Install scripts (npm 12+)",
       "anchor": "install-scripts-npm-12",
-      "text": "re2 downloads or builds its native binary in an install script. Starting with npm 12 (July 2026), npm does not run dependency install scripts unless the package is listed in the allowScripts field of your project's package.json — without it, npm install re2 fails with ESTRICTALLOWSCRIPTS. npm 11.16+ still runs the scripts but prints a warning. Allow re2 before installing: npm pkg set allowScripts.re2=true --json npm install re2 Or use npm's approval tooling — note that npm approve-scripts only matches installed packages, so under npm 12 the package has to be installed with scripts skipped first: npm install re2 --ignore-scripts npm approve-scripts re2 npm rebuild re2 npm approve-scripts pins the approval to the installed version, so version updates ask again; pass --no-allow-scripts-pin (or use the allowScripts.re2=true form above) to allow all versions. No other package in re2's dependency tree runs install scripts. For the full story see NPM 12 and install scripts and GitHub's official announcement of the npm v12 breaking changes."
+      "text": "re2 downloads or builds its native binary in an install script. Starting with npm 12 (July 2026), npm skips the install scripts of a dependency unless the allowScripts field of your project's package.json lists it. Without that entry, npm install re2 succeeds with a warning but installs no binary, and loading re2 fails with Cannot find module './build/Release/re2.node'. npm 11.16 and later 11.x versions run the scripts and print a warning. Allow re2 before installing: npm pkg set allowScripts.re2=true --json npm install re2 If re2 is already installed without its binary, approve the script and run it. Another npm install doesn't run a skipped script, so npm rebuild is required: npm approve-scripts re2 npm rebuild re2 npm approve-scripts pins the approval to the installed version. After an update, npm skips the script again, and re2 doesn't load until you repeat both commands. To allow all versions, pass --no-allow-scripts-pin, or use the allowScripts.re2=true entry from the first example. If your project turns on npm's strict-allow-scripts setting, npm install re2 without an approval fails with ESTRICTALLOWSCRIPTS and installs nothing. Allow re2 first. No other package in the re2 dependency tree runs install scripts. For more information, see NPM 12 and install scripts and GitHub's official announcement of the npm v12 breaking changes."
     },
     {
-      "id": 99,
+      "id": 100,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Precompiled artifacts",
@@ -807,7 +815,7 @@
       "text": "The install script attempts to download a prebuilt artifact from GitHub Releases. A download from GitHub is verified against the SHA-256 hashes pinned in this package's artifactHashes field before it is used — a binary that is not byte-for-byte the one published is rejected. Override the download location with the RE2DOWNLOADMIRROR environment variable (a mirror serves your own builds and is not hash-checked). To skip the download entirely and always build from source, set RE2DOWNLOADFORCEBUILD to a non-empty value. If the download fails or is rejected, the script builds RE2 locally using node-gyp. Installing from git instead of npm (e.g. npm install uhop/node-re2#X.Y.Z; opt-in via --allow-git under npm 12) always builds from source: artifactHashes is stamped into package.json at publish time, so a checkout has no hashes for its own release's binaries and the download is rejected. The npm package is the verified artifact."
     },
     {
-      "id": 100,
+      "id": 101,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "How to use",
@@ -815,7 +823,7 @@
       "text": "It is used just like RegExp. const RE2 = require('re2'); // with default flags let re = new RE2('a(b)'); let result = re.exec('abbc'); console.log(result[0]); // 'abb' console.log(result[1]); // 'bb' result = re.exec('aBbC'); console.log(result[0]); // 'a' console.log(result[1]); // '' // with explicit flags re = new RE2('a(b)', 'i'); result = re.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // from regular expression object const regexp = new RegExp('a(b)', 'i'); re = new RE2(regexp); result = re.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // from regular expression literal re = new RE2(/a(b)/i); result = re.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // from another RE2 object const rex = new RE2(re); result = rex.exec('aBbC'); console.log(result[0]); // 'aBb' console.log(result[1]); // 'Bb' // shortcut result = new RE2('ab').exec('abba'); // factory result = RE2('ab').exec('abba');"
     },
     {
-      "id": 101,
+      "id": 102,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Limitations (things RE2 does not support)",
@@ -823,7 +831,7 @@
       "text": "RE2 avoids any regular expression features that require worst-case exponential time to evaluate. The most notable missing features are backreferences and lookahead assertions. If your application uses them, you should continue to use RegExp — but since they are fundamentally vulnerable to ReDoS, consider replacing them. RE2 throws SyntaxError for unsupported features. Wrap RE2 declarations in a try-catch to fall back to RegExp: let re = /(a)+(b)/; try { re = new RE2(re); // use RE2 as a drop-in replacement } catch (e) { // use the original RegExp } const result = re.exec(sample); RE2 may also behave differently from the built-in engine in corner cases."
     },
     {
-      "id": 102,
+      "id": 103,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Backreferences",
@@ -831,7 +839,7 @@
       "text": "RE2 does not support backreferences — numbered references to previously matched groups (\\1, \\2, etc.). Example: /(cat|dog)\\1/.test(\"catcat\"); // true /(cat|dog)\\1/.test(\"dogdog\"); // true /(cat|dog)\\1/.test(\"catdog\"); // false /(cat|dog)\\1/.test(\"dogcat\"); // false"
     },
     {
-      "id": 103,
+      "id": 104,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Lookahead assertions",
@@ -839,7 +847,7 @@
       "text": "RE2 does not support lookahead assertions, which make a match depend on subsequent contents. /abc(?=def)/; // match abc only if it is followed by def /abc(?!def)/; // match abc only if it is not followed by def"
     },
     {
-      "id": 104,
+      "id": 105,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Mismatched behavior",
@@ -847,7 +855,7 @@
       "text": "RE2 and the built-in engine may disagree in edge cases. Verify your regular expressions before switching. They should work in the vast majority of cases. For limits and differences you rarely meet, see Edge cases. Text with Windows line endings (\\r\\n) gives different results: with the m flag, ^ and $ treat only \\n as a line break, and . matches \\r. For details, see Differences that come from RE2 syntax. Example: const RE2 = require('re2'); const pattern = '(?:(a)|(b)|(c))+'; const builtin = new RegExp(pattern); const re2 = new RE2(pattern); const input = 'abc'; const bires = builtin.exec(input); const re2res = re2.exec(input); console.log('bires: ' + bires); // prints: bires: abc,,,c console.log('re2res : ' + re2res); // prints: re2res : abc,a,b,c"
     },
     {
-      "id": 105,
+      "id": 106,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Unicode",
@@ -855,7 +863,7 @@
       "text": "RE2 always works in Unicode mode. \\p{...} and \\P{...} accept the same property escapes as the built-in RegExp with the u flag, except Properties of Strings. For details, see Unicode support."
     },
     {
-      "id": 106,
+      "id": 107,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "Release history",
@@ -863,7 +871,7 @@
       "text": "1.27.3 Security fix (GHSA-q869-jw9f-fxrg): replace() no longer reads freed memory when its replacer function uses the same RE2 object on another string. Dropped RE2 objects are collected sooner, so programs that create many of them use less memory (#294). Updated RE2. Thx, Rui Wang and Mitchy25. 1.27.2 Security fix (GHSA-8c7q-3287-wq7p): replace() with a function replacer runs in linear time on non-ASCII text, where it took quadratic time. match() with the d and y flags reports indices from the start of the input. Embedders recover the memory of freed Node.js environments (#292). Thx, AmirWilayah (ADGepuk Research) and YT. 1.27.1 Two DoS security fixes: split() on a zero-width match no longer takes quadratic time (GHSA-7gf8-v4c4-pph7), and an amplifying replace() template throws a RangeError before allocating its result (GHSA-x77q-8rq8-rq6v). \\B no longer matches inside a multi-byte character. Thx, AmirWilayah (ADGepuk Research). 1.27.0 Binary input beyond Buffer: typed arrays, DataView, ArrayBuffer, and SharedArrayBuffer (#233). Passing a non-RE2 native object to the constructor throws a TypeError instead of crashing (thx, theosotr). 1.26.1 Security fix (GHSA-j4r3-hg7j-8chg): a Buffer subject, pattern, or replacement ending in a truncated multi-byte UTF-8 character no longer reads past the end of the buffer — for replace() and split() those stray bytes were copied into the returned Buffer. Buffer input only; strings were never affected. Thx, Ovo. 1.26.0 Verified prebuilt downloads. Thx, ataberk-xyz. 1.25.2 Two DoS security fixes: a global match() with an empty-matchable pattern (a, (?:), …) no longer loops forever exhausting memory (GHSA-6hxr-mr5r-9836), and an out-of-range lastIndex on a non-ASCII subject no longer reads past the buffer and crashes (GHSA-ff84-5f28-78qj). Both now match the built-in engine. Thx, ataberk-xyz. 1.25.1 Security fix (GHSA-8hcv-x26h-mcgp): a global replace() using an output-amplifying template ($' or $ ) on very large input could exceed V8's maximum string length and abort the whole process. It now throws a catchable RangeError, matching the built-in engine. Thx, ataberk-xyz. 1.25.0 Full Unicode 17.0.0 property classes (Fixes #226). New maxMem option for RE2.Set. Faster matching on pure-ASCII inputs. Narrowed Node support — drops Node 25.x and older patch releases. 1.24.1 Support for Node 22, 24, 26 + precompiled binaries. 1.24.0 Fixed multi-threaded crash in worker threads (#235). Added named import: import {RE2} from 're2'. Added CJS test. Updated docs and dependencies. 1.23.3 Updated Abseil and dev dependencies. 1.23.2 Updated dev dependencies. 1.23.1 Updated Abseil and dev dependencies. 1.23.0 Updated all dependencies, upgraded tooling. New feature: RE2.Set (thx, Wes). 1.22.3 Technical release: upgraded QEMU emulations to native ARM runners to speed up the build process. 1.22.2 Updated all dependencies and the list of pre-compiled targets: Node 20, 22, 24, 25 (thx, Jiayu Liu). 1.22.1 Added support for translation of scripts as Unicode classes. 1.22.0 Added support for translation of Unicode classes (thx, John Livingston). Added attestations. 1.21.5 Updated all dependencies and the list of pre-compiled targets. Fixed minor bugs. C++ style fix (thx, Benjamin Brienen). Added Windows 11 ARM build runner (thx, Kagami Sascha Rosylight). 1.21.4 Fixed a regression reported by caroline-matsec, thx! Added pre-compilation targets for Alpine Linux on ARM. Updated deps. 1.21.3 Fixed an empty string regression reported by Rhys Arkins, thx! Updated deps. 1.21.2 Fixed another memory regression reported by matthewvalentine, thx! Updated deps. Added more tests and benchmarks. 1.21.1 Fixed a memory regression reported by matthewvalentine, thx! Updated deps. 1.21.0 Fixed the performance problem reported by matthewvalentine (thx!). The change improves performance for multiple use cases. 1.20.12 Updated deps. Maintenance chores. Fixes for buffer-related bugs: exec() index (reported by matthewvalentine, thx) and match() index. 1.20.11 Updated deps. Added support for Node 22 (thx, Elton Leong). 1.20.10 Updated deps. Removed files the pack used for development (thx, Haruaki OTAKE). Added arm64 Linux prebilds (thx, Christopher M). Fixed non-npm corepack problem (thx, Steven). 1.20.9 Updated deps. Added more absail-cpp files that manifested itself on NixOS. Thx, Laura Hausmann. 1.20.8 Updated deps: install-artifact-from-github. A default HTTPS agent is used for fetching precompiled artifacts avoiding unnecessary long wait times. 1.20.7 Added more absail-cpp files that manifested itself on ARM Alpine. Thx, Laura Hausmann. 1.20.6 Updated deps, notably node-gyp. 1.20.5 Updated deps, added Node 21 and retired Node 16 as pre-compilation targets. 1.20.4 Updated deps. Fix: the 2nd argument of the constructor overrides flags. Thx, gost-serb. 1.20.3 Fix: subsequent numbers are incorporated into group if they would form a legal group reference. Thx, Oleksii Vasyliev. 1.20.2 Fix: added a missing C++ file, which caused a bug on Alpine Linux. Thx, rbitanga-manticore. 1.20.1 Fix: files included in the npm package to build the C++ code. 1.20.0 Updated RE2. New version uses abseil-cpp` and required the adaptation work. Thx, Stefano Rivera. The rest can be consulted in the project's wiki Release history."
     },
     {
-      "id": 107,
+      "id": 108,
       "page": "../blob/master/README.md",
       "title": "node-re2",
       "heading": "License",

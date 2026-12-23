@@ -4,7 +4,7 @@ Precompiled artifacts are a convenience &mdash; they are not guaranteed for ever
 
 # npm 12: approving the install script
 
-Starting with npm 12 (July 2026), npm runs dependency install scripts only for packages listed in the `allowScripts` field of the consuming project's `package.json` &mdash; both the precompiled download and the node-gyp fallback are gated, and an unapproved `npm install re2` fails with `ESTRICTALLOWSCRIPTS`. npm 11.16+ still runs the scripts but warns until approved. See [How to install](https://github.com/uhop/node-re2#how-to-install) in the README for the approval flows and [NPM 12 and install scripts](https://github.com/uhop/install-artifact-from-github/wiki/NPM-12-and-install-scripts) for the full story.
+Starting with npm 12 (July 2026), npm runs dependency install scripts only for packages listed in the `allowScripts` field of the consuming project's `package.json` &mdash; without that entry, npm skips both the precompiled download and the node-gyp fallback. `npm install re2` still succeeds, with a warning, but loading `re2` fails with `Cannot find module './build/Release/re2.node'`. To fix an installed copy, run `npm approve-scripts re2`, then `npm rebuild re2`. npm 11.16 and later 11.x versions run the scripts and print a warning. See [How to install](https://github.com/uhop/node-re2#how-to-install) in the README for the approval flows and [NPM 12 and install scripts](https://github.com/uhop/install-artifact-from-github/wiki/NPM-12-and-install-scripts) for the full story.
 
 # Opting out from using pre-compiled versions
 
