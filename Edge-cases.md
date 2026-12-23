@@ -37,6 +37,24 @@ new RE2('\\B').test('b中c'); // false
 
 To test such a pattern, use an individual `RE2` object.
 
+## `lastIndex` inside a surrogate pair
+
+A character such as 😀 takes two positions in a string, a surrogate pair. When `lastIndex` points to the second one, `RE2` starts from the next character. The built-in `RegExp` with the `u` flag steps back to the start of the pair, as ECMA-262 requires:
+
+```js
+const RE2 = require('re2');
+
+const re2 = new RE2('.', 'g');
+re2.lastIndex = 1;
+re2.exec('😀a'); // 'a' at 2
+
+const re = /./gu;
+re.lastIndex = 1;
+re.exec('😀a'); // '😀' at 0
+```
+
+Code that increments `lastIndex` after an empty match meets this case. With the step forward, its loop ends. With `RegExp` and the `u` flag, it finds the same empty match again and again.
+
 ## Differences that come from RE2 syntax
 
 `RE2` passes `\s`, `\S`, `.`, `^`, `$`, `\b`, and `\B` to RE2 unchanged, so they keep the meaning RE2 gives them. RE2 defines its syntax in [`doc/syntax.txt`](https://github.com/google/re2/blob/main/doc/syntax.txt), which its wiki shows as the [Syntax](https://github.com/google/re2/wiki/Syntax) page. For some whitespace characters and line terminators, that meaning differs from the built-in `RegExp`. Text with Windows line endings (`\r\n`) meets the differences in `.` and in the line anchors.
