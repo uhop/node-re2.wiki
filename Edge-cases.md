@@ -92,3 +92,36 @@ const RE2 = require('re2');
 /\b/iu.test('\u212a'); // true
 new RE2('\\b', 'i').test('\u212a'); // false
 ```
+
+### Negated properties: `\P{…}` with the `i` flag
+
+RE2 reads general categories and scripts itself, such as `\P{Lu}` and `\P{Script=Greek}`. With the `i` flag, it adds the other case of each letter to the category, and then negates the result. The built-in `RegExp` with the `u` flag negates first, so a letter matches when either of its cases is outside the category:
+
+```js
+const RE2 = require('re2');
+
+'aA1'.match(/\P{Lu}/giu); // ['a', 'A', '1']
+'aA1'.match(new RE2('\\P{Lu}', 'gi')); // ['1']
+```
+
+`RegExp` with the `v` flag gives the same result as `RE2`. Other properties, such as `\P{Uppercase}`, follow `RegExp` with the `u` flag.
+
+### Groups inside a repetition
+
+When a group is inside a repeated part of a pattern, the built-in `RegExp` clears the group at the start of each repetition. RE2 keeps the text that the group matched last:
+
+```js
+const RE2 = require('re2');
+
+/(?:(a)|b)*/.exec('ab')[1]; // undefined
+new RE2('(?:(a)|b)*').exec('ab')[1]; // 'a'
+```
+
+The engines also differ when the repeated part can match an empty string. `RegExp` rejects an empty repetition and tries the next alternative, and RE2 stops there:
+
+```js
+const RE2 = require('re2');
+
+/(?:|a)*/.exec('a')[0]; // 'a'
+new RE2('(?:|a)*').exec('a')[0]; // ''
+```
