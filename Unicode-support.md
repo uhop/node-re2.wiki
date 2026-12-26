@@ -66,7 +66,7 @@ A `\p{...}` or `\P{...}` escape stands for a character class that can hold hundr
 
 node-re2 adds to the cost for some properties. RE2 supports General_Category and Script natively, and node-re2 passes those escapes to it unchanged. For binary properties, such as `Alphabetic` and `Emoji`, and for Script_Extensions, node-re2 writes the full list of ranges into the pattern, once for each occurrence. For example, `\p{Assigned}` becomes about 12 KB of pattern text, and `\p{Grapheme_Base}` about 14 KB.
 
-The escapes that RE2 handles natively are costly too, because RE2's parser builds a separate class for every occurrence. RE2's memory budget (`max_mem`, 8 MiB by default, set by the `maxMem` option of `RE2.Set`) applies when RE2 compiles the parsed pattern, so nothing limits the parse itself. The built-in `RegExp` also builds a class for every occurrence.
+The escapes that RE2 handles natively are costly too, because RE2's parser builds a separate class for every occurrence. RE2's memory budget (`max_mem`, 8 MiB by default, set by the `maxMem` option) applies when RE2 compiles the parsed pattern, so nothing limits the parse itself. The built-in `RegExp` also builds a class for every occurrence.
 
 The following table shows the approximate memory that each occurrence takes while a long pattern is parsed:
 
@@ -92,3 +92,13 @@ To keep the cost down:
 - Repeat a class with `+` or `*`. A counted repeat costs as much as writing the class out: `\pL{400}` takes as much memory to build as 400 copies of `\pL`.
 - Build a pattern once and reuse the `RE2` object.
 - If you build patterns from untrusted input, limit their length and the number of their `\p` and `\P` escapes before you pass them to `RE2` or `RegExp`. Neither engine limits the memory that a pattern takes to parse.
+
+## Matching speed with Unicode classes
+
+The size of a class doesn't change how fast `RE2` scans a text. On 10,000 characters, `^[\p{L} ]+$` takes the same time as `^[a-z ]+$` or `^[а-я ]+$` on the text that both accept. The built-in `RegExp` slows down with a large class: on the same Cyrillic text, `\p{L}` takes four times as long as `[а-я]`, and 2.6 times as long as `RE2` with `\p{L}`.
+
+The cost of a large class is in creating the object, which takes hundreds of microseconds, so create it once.
+
+A counted repeat is the exception. RE2 writes the class out for each repetition, and past a limit it matches with a much slower engine. For the limits and what to do about them, see [Check the length of a text in JavaScript](Good-practices#check-the-length-of-a-text-in-javascript) and [Raise `maxMem` for a counted repeat of a large class](Good-practices#raise-maxmem-for-a-counted-repeat-of-a-large-class).
+
+The numbers come from Node.js 26 on Linux x64.

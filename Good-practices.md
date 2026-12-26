@@ -63,6 +63,73 @@ A set reports the numbers of the patterns that matched. To get the position or t
 
 To check whether a text matches, call `test()`. `exec()` and `match()` also build an array of results, which takes longer than the search itself on a short text.
 
+## Know what an object costs
+
+An `RE2` object keeps its compiled pattern and a cache in native memory. The size depends on the pattern, and Unicode classes and counted repeats make it grow. The following table shows the memory that RE2 holds for one object after it has checked one short text:
+
+| Pattern                                    | Memory    |
+| ------------------------------------------ | --------- |
+| `^[a-z]+$`, `(\w+)@(\w+)`                  | a few KiB |
+| `^\p{L}+$`                                 | 0.1 MiB   |
+| `^\p{L}{2,15}$`                            | 0.8 MiB   |
+| `^\p{L}{2,100}$`                           | 0.9 MiB   |
+| `^\p{L}{2,100}$` with a `maxMem` of 64 MiB | 5.2 MiB   |
+
+The numbers come from Linux x64. The cache can grow as an object scans more text, up to the memory budget of the pattern, which is 8 MiB by default. An application with many patterns holds that memory for each of them, so count the objects as well as their size.
+
+## Check the length of a text in JavaScript
+
+A counted repeat of a large class, such as `\p{L}{3,30}`, is expensive: RE2 writes the class out once for each repetition. Past 15 repetitions of `\p{L}`, the pattern outgrows its memory budget, and RE2 matches with a much slower engine. The results stay the same.
+
+To check a whole text, such as a name, leave the upper limit out of the pattern:
+
+```js
+const RE2 = require('re2');
+
+const letters = new RE2('^\\p{L}{3,}$', 'u');
+
+const isName = text => text.length <= 30 && letters.test(text);
+
+isName('Александра'); // true
+```
+
+On a name of 20 letters, this check takes about a tenth of the time of `^\p{L}{3,30}$`. The `length` property counts a character outside the Basic Multilingual Plane, such as 😀, as two.
+
+Small classes don't have this problem. For example, `[a-z]{3,30}` and `\w{3,30}` stay within the budget.
+
+## Raise `maxMem` for a counted repeat of a large class
+
+_(Since the next release)_ Earlier versions of `RE2` accept the `maxMem` option and ignore it.
+
+To search a long text for a counted repeat of a large class, give the pattern a larger memory budget:
+
+```js
+const RE2 = require('re2');
+
+const name = new RE2('\\p{L}{2,100}', 'gu', {maxMem: 64 * 1024 * 1024});
+
+'Анна, Jean'.match(name); // ['Анна', 'Jean']
+```
+
+The value is in bytes, and the default is 8 MiB. The following table shows the largest number of repetitions that stays fast:
+
+| Class             | 8 MiB | 16 MiB | 32 MiB | 64 MiB |
+| ----------------- | ----- | ------ | ------ | ------ |
+| `\p{Lu}`          | 25    | 50     | 100    | 201    |
+| `\p{L}`           | 15    | 30     | 61     | 122    |
+| `[\p{L}\p{N}_]`   | 13    | 27     | 54     | 109    |
+| `\p{ID_Continue}` | 12    | 25     | 51     | 102    |
+
+The numbers are for a pattern with nothing but the class and its count, such as `\p{L}{1,15}`. Everything else in the pattern takes its own share of the budget.
+
+The gain is large on long texts. A search of 100,000 characters for `\p{L}{2,100}!` went from 65 ms to 0.19 ms on Linux x64 with Node.js 26. Three costs come with it:
+
+- **Memory:** a pattern that keeps many possible matches open fills what it gets. For example, `a\p{L}{100}!` held 22 MiB after 1 MB of mixed text with the 64 MiB budget, and 0.9 MiB with the default.
+- **The first search:** RE2 builds its cache as it reads. With a large program, the first few searches can take hundreds of milliseconds.
+- **Every such object:** each one has a budget of its own. Copies made with `new RE2(re)` or by `matchAll()` share it, unless you change the `i`, `m`, or `s` flag.
+
+Raise the budget for a pattern that searches a lot of text, and keep the default for the others.
+
 ## Keep `\B` apart from a long search
 
 A pattern that joins `\B` with an alternative that searches far ahead, such as `a.*z|\B`, can take quadratic time in `test()` on non-ASCII text. Split the pattern in two:
