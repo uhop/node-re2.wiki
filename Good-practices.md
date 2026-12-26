@@ -16,7 +16,7 @@ const hasWord = text => word.test(text);
 
 Each object keeps its compiled pattern in native memory, together with a cache that grows while the object scans text. An object that you drop keeps that memory until V8 collects it. A program that creates an object for every call compiles the pattern every time, and the dropped objects can hold hundreds of megabytes before they are collected.
 
-Reuse matters most for `RE2.Set`, since a set holds many patterns. In version 1.27.3 and earlier, V8 doesn't know how much native memory a set takes, so it has no reason to collect dropped sets sooner.
+Reuse matters most for `RE2.Set`, since a set holds many patterns, and for patterns with a large Unicode class, such as `\p{L}`. In version 1.27.3 and earlier, V8 doesn't know how much native memory such an object takes, so it has no reason to collect dropped ones sooner.
 
 ## Limit a cache of patterns
 
