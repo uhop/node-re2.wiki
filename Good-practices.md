@@ -59,6 +59,46 @@ errors.match('Connection refused'); // [1]
 
 A set reports the numbers of the patterns that matched. To get the position or the groups of a match, run the `RE2` object for that pattern. For the full API, see [`RE2.Set`](https://github.com/uhop/node-re2#re2set) in the README.
 
+On bytes, separate objects can be faster than a set in two cases: with few patterns, and with patterns that begin with a character that is rare in the text. RE2 can skip ahead to the first character of a single pattern. Time both on your own data.
+
+## Search large text as bytes
+
+RE2 searches UTF-8 bytes. When you pass a string, each `RE2` object converts it first, and on a large text the conversion can take longer than the search. Files and network responses arrive as bytes, so search the bytes, and make strings only from the matches that you need:
+
+```js
+const {readFile} = require('node:fs/promises');
+const RE2 = require('re2');
+
+const link = new RE2('href="([^"]*)"', 'g');
+
+const getLinks = async path => {
+  const page = await readFile(path); // bytes, since no encoding is given
+  const offsets = link.offsets(page, {groups: 1});
+  const links = [];
+  // four numbers for each match: its start and end, then those of its group
+  for (let i = 0; i < offsets.length; i += 4) {
+    links.push(page.toString('utf8', offsets[i + 2], offsets[i + 3]));
+  }
+  return links;
+};
+```
+
+_(Since the next release)_ The `offsets()` method, and `matchAll()` on bytes. In earlier versions, call `exec()` on the bytes in a loop. For the options of `offsets()`, see [`offsets()`](https://github.com/uhop/node-re2#offsets) in the README.
+
+For a response from `fetch()`, get the bytes with `Buffer.from(await response.arrayBuffer())`. If you have a string and several patterns, convert it once with `Buffer.from(text)`, and pass the result to each pattern.
+
+The following table shows the time on an HTML page of 1 MB, mostly ASCII, with Node.js 26 on Linux x64:
+
+| Task              | String                    | Bytes                                      |
+| ----------------- | ------------------------- | ------------------------------------------ |
+| Test ten patterns | 7.9 ms                    | 2.5 ms, or 3.0 ms with one `Buffer.from()` |
+| Collect all links | 11.5 ms with `matchAll()` | 1.9 ms with `offsets()`                    |
+
+Before you search bytes, check two things:
+
+- **The encoding is UTF-8.** RE2 doesn't report another encoding, and matches of non-ASCII text are missing or wrong. Convert such a text first, for example with `Buffer.from(new TextDecoder('windows-1251').decode(page))`.
+- **Positions are in bytes.** Use them with the bytes that you searched. In a string of the same text, a position after the first non-ASCII character is different.
+
 ## Use `test()` for a yes or no answer
 
 To check whether a text matches, call `test()`. `exec()` and `match()` also build an array of results, which takes longer than the search itself on a short text.
