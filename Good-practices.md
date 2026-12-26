@@ -83,7 +83,7 @@ const getLinks = async path => {
 };
 ```
 
-_(Since the next release)_ The `offsets()` method, and `matchAll()` on bytes. In earlier versions, call `exec()` on the bytes in a loop. For the options of `offsets()`, see [`offsets()`](https://github.com/uhop/node-re2#offsets) in the README.
+_(Since 1.28.0)_ The `offsets()` method, and `matchAll()` on bytes. In earlier versions, call `exec()` on the bytes in a loop. For the options of `offsets()`, see [`offsets()`](https://github.com/uhop/node-re2#offsets) in the README.
 
 For a response from `fetch()`, get the bytes with `Buffer.from(await response.arrayBuffer())`. If you have a string and several patterns, convert it once with `Buffer.from(text)`, and pass the result to each pattern.
 
@@ -139,7 +139,7 @@ Small classes don't have this problem. For example, `[a-z]{3,30}` and `\w{3,30}`
 
 ## Raise `maxMem` for a counted repeat of a large class
 
-_(Since the next release)_ Earlier versions of `RE2` accept the `maxMem` option and ignore it.
+_(Since 1.28.0)_ Earlier versions of `RE2` accept the `maxMem` option and ignore it.
 
 To search a long text for a counted repeat of a large class, give the pattern a larger memory budget:
 
@@ -172,7 +172,7 @@ Raise the budget for a pattern that searches a lot of text, and keep the default
 
 ## Keep `\B` apart from a long search
 
-In version 1.27.3 and earlier, a pattern that joins `\B` with an alternative that searches far ahead, such as `a.*z|\B`, can take quadratic time on non-ASCII text. With such a version, split the pattern in two:
+In versions 1.27.1 to 1.27.3, a pattern that joins `\B` with an alternative that searches far ahead, such as `a.*z|\B`, can take quadratic time on non-ASCII text. With such a version, split the pattern in two:
 
 ```js
 const RE2 = require('re2');
