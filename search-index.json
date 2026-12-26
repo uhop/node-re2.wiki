@@ -244,7 +244,7 @@
       "title": "Good practices",
       "heading": "Keep \\B apart from a long search",
       "anchor": "keep-b-apart-from-a-long-search",
-      "text": "A pattern that joins \\B with an alternative that searches far ahead, such as a.z|\\B, can take quadratic time in test() on non-ASCII text. Split the pattern in two: const RE2 = require('re2'); const range = new RE2('a.z', 'u'); const inside = new RE2('\\\\B', 'u'); const matches = text => range.test(text) || inside.test(text);"
+      "text": "In version 1.27.3 and earlier, a pattern that joins \\B with an alternative that searches far ahead, such as a.z|\\B, can take quadratic time on non-ASCII text. With such a version, split the pattern in two: const RE2 = require('re2'); const range = new RE2('a.z', 'u'); const inside = new RE2('\\\\B', 'u'); const matches = text => range.test(text) || inside.test(text);"
     },
     {
       "id": 30,

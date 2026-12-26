@@ -132,7 +132,7 @@ Raise the budget for a pattern that searches a lot of text, and keep the default
 
 ## Keep `\B` apart from a long search
 
-A pattern that joins `\B` with an alternative that searches far ahead, such as `a.*z|\B`, can take quadratic time in `test()` on non-ASCII text. Split the pattern in two:
+In version 1.27.3 and earlier, a pattern that joins `\B` with an alternative that searches far ahead, such as `a.*z|\B`, can take quadratic time on non-ASCII text. With such a version, split the pattern in two:
 
 ```js
 const RE2 = require('re2');
